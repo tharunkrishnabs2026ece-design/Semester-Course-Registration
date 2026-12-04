@@ -170,6 +170,7 @@
       cursor: pointer;
       user-select: none;
       transition: all 0.2s;
+      margin-bottom: 0;
     }
 
     .course-item:hover {
@@ -203,6 +204,7 @@
     .course-meta {
       font-size: 0.82rem;
       color: var(--text-muted);
+      font-weight: 400;
     }
 
     .credit-badge {
@@ -481,66 +483,66 @@
             <label>Select Subjects (Min: 12 Credits, Max: 20 Credits) *</label>
             <div class="course-list" id="courseList">
               
-              <div class="course-item" onclick="toggleCourse(this)">
+              <label class="course-item">
                 <input type="checkbox" class="course-checkbox" value="CS301" data-name="Data Structures & Algorithms" data-credits="4" data-schedule="Mon & Wed | 9:00 AM" />
                 <div class="course-info">
                   <span class="course-title">CS301: Data Structures & Algorithms</span>
                   <span class="course-meta">Schedule: Mon & Wed | 9:00 AM</span>
                 </div>
                 <span class="credit-badge">4 Credits</span>
-              </div>
+              </label>
 
-              <div class="course-item" onclick="toggleCourse(this)">
+              <label class="course-item">
                 <input type="checkbox" class="course-checkbox" value="CS302" data-name="Database Management Systems" data-credits="4" data-schedule="Tue & Thu | 10:00 AM" />
                 <div class="course-info">
                   <span class="course-title">CS302: Database Management Systems</span>
                   <span class="course-meta">Schedule: Tue & Thu | 10:00 AM</span>
                 </div>
                 <span class="credit-badge">4 Credits</span>
-              </div>
+              </label>
 
-              <div class="course-item" onclick="toggleCourse(this)">
+              <label class="course-item">
                 <input type="checkbox" class="course-checkbox" value="CS303" data-name="Web Technologies & React" data-credits="3" data-schedule="Mon & Fri | 11:00 AM" />
                 <div class="course-info">
                   <span class="course-title">CS303: Web Technologies & React</span>
                   <span class="course-meta">Schedule: Mon & Fri | 11:00 AM</span>
                 </div>
                 <span class="credit-badge">3 Credits</span>
-              </div>
+              </label>
 
-              <div class="course-item" onclick="toggleCourse(this)">
+              <label class="course-item">
                 <input type="checkbox" class="course-checkbox" value="CS304" data-name="Operating Systems" data-credits="4" data-schedule="Wed & Fri | 2:00 PM" />
                 <div class="course-info">
                   <span class="course-title">CS304: Operating Systems</span>
                   <span class="course-meta">Schedule: Wed & Fri | 2:00 PM</span>
                 </div>
                 <span class="credit-badge">4 Credits</span>
-              </div>
+              </label>
 
-              <div class="course-item" onclick="toggleCourse(this)">
+              <label class="course-item">
                 <input type="checkbox" class="course-checkbox" value="MA301" data-name="Discrete Mathematics" data-credits="3" data-schedule="Tue & Thu | 2:00 PM" />
                 <div class="course-info">
                   <span class="course-title">MA301: Discrete Mathematics</span>
                   <span class="course-meta">Schedule: Tue & Thu | 2:00 PM</span>
                 </div>
                 <span class="credit-badge">3 Credits</span>
-              </div>
+              </label>
 
-              <div class="course-item" onclick="toggleCourse(this)">
+              <label class="course-item">
                 <input type="checkbox" class="course-checkbox" value="HS301" data-name="Professional Ethics & Communication" data-credits="2" data-schedule="Fri | 3:30 PM" />
                 <div class="course-info">
                   <span class="course-title">HS301: Professional Ethics & Communication</span>
                   <span class="course-meta">Schedule: Fri | 3:30 PM</span>
                 </div>
                 <span class="credit-badge">2 Credits</span>
-              </div>
+              </label>
 
             </div>
             <small class="error-msg" id="courseError"></small>
           </div>
 
           <div class="form-actions">
-            <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+            <button type="button" class="btn btn-secondary" id="clearBtn">Clear Form</button>
             <button type="submit" class="btn btn-primary">Confirm & Go to Next Page →</button>
           </div>
         </form>
@@ -610,10 +612,10 @@
       </table>
 
       <div class="receipt-footer">
-        <button type="button" class="btn btn-secondary" onclick="goToPage(1)">← Back to Edit Courses</button>
+        <button type="button" class="btn btn-secondary" id="backBtn">← Back to Edit Courses</button>
         <div style="display: flex; gap: 0.75rem;">
           <button type="button" class="btn btn-secondary" onclick="window.print()">Print Slip</button>
-          <button type="button" class="btn btn-primary" onclick="startNewRegistration()">New Registration</button>
+          <button type="button" class="btn btn-primary" id="newRegBtn">New Registration</button>
         </div>
       </div>
     </section>
@@ -623,20 +625,17 @@
     const MIN_CREDITS = 12;
     const MAX_CREDITS = 20;
 
-    // Toggle checkbox when clicking anywhere on the course card
-    function toggleCourse(cardElement) {
-      const checkbox = cardElement.querySelector('.course-checkbox');
-      // Prevent double-toggling if the user clicked directly on the checkbox
-      if (event.target !== checkbox) {
-        checkbox.checked = !checkbox.checked;
-      }
-      cardElement.classList.toggle('selected', checkbox.checked);
-      updateSummary();
-    }
+    // Attach native change listeners to every checkbox
+    const checkboxes = document.querySelectorAll('.course-checkbox');
+    checkboxes.forEach((box) => {
+      box.addEventListener('change', function () {
+        this.closest('.course-item').classList.toggle('selected', this.checked);
+        updateSummary();
+      });
+    });
 
     // Live calculation & summary update
     function updateSummary() {
-      const checkboxes = document.querySelectorAll('.course-checkbox');
       let totalCredits = 0;
       const selected = [];
 
@@ -784,10 +783,12 @@
       updateSummary();
     }
 
-    function startNewRegistration() {
+    document.getElementById('clearBtn').addEventListener('click', resetForm);
+    document.getElementById('backBtn').addEventListener('click', () => goToPage(1));
+    document.getElementById('newRegBtn').addEventListener('click', () => {
       resetForm();
       goToPage(1);
-    }
+    });
   </script>
 </body>
 </html>
