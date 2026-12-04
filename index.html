@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CourseEnroll+ | Online Course Registration</title>
+  <title>CourseEnroll+ | Semester Course Registration</title>
   <style>
     :root {
       --primary: #1e40af;
@@ -131,7 +131,7 @@
       margin-bottom: 1rem;
     }
 
-    label {
+    .field-label {
       font-weight: 600;
       font-size: 0.9rem;
       margin-bottom: 0.35rem;
@@ -170,7 +170,6 @@
       cursor: pointer;
       user-select: none;
       transition: all 0.2s;
-      margin-bottom: 0;
     }
 
     .course-item:hover {
@@ -184,10 +183,11 @@
     }
 
     .course-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       accent-color: var(--primary);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .course-info {
@@ -204,7 +204,6 @@
     .course-meta {
       font-size: 0.82rem;
       color: var(--text-muted);
-      font-weight: 400;
     }
 
     .credit-badge {
@@ -214,6 +213,7 @@
       font-size: 0.8rem;
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
+      white-space: nowrap;
     }
 
     /* Summary Section */
@@ -445,12 +445,12 @@
         <form id="enrollForm" novalidate>
           <div class="input-group-row">
             <div class="form-group">
-              <label for="studentName">Full Name *</label>
+              <label class="field-label" for="studentName">Full Name *</label>
               <input type="text" id="studentName" placeholder="e.g., Aarav Sharma" />
               <small class="error-msg" id="nameError"></small>
             </div>
             <div class="form-group">
-              <label for="rollNumber">Roll Number *</label>
+              <label class="field-label" for="rollNumber">Roll Number *</label>
               <input type="text" id="rollNumber" placeholder="e.g., 24CS101" />
               <small class="error-msg" id="rollError"></small>
             </div>
@@ -458,7 +458,7 @@
 
           <div class="input-group-row">
             <div class="form-group">
-              <label for="department">Department *</label>
+              <label class="field-label" for="department">Department *</label>
               <select id="department">
                 <option value="">-- Select Department --</option>
                 <option value="CSE">Computer Science & Engineering</option>
@@ -469,7 +469,7 @@
               <small class="error-msg" id="deptError"></small>
             </div>
             <div class="form-group">
-              <label for="preferredSlot">Preferred Lab/Tutorial Shift *</label>
+              <label class="field-label" for="preferredSlot">Preferred Lab/Tutorial Shift *</label>
               <select id="preferredSlot">
                 <option value="">-- Select Shift --</option>
                 <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option>
@@ -480,11 +480,11 @@
           </div>
 
           <div class="form-group">
-            <label>Select Subjects (Min: 12 Credits, Max: 20 Credits) *</label>
+            <span class="field-label">Select Subjects (Min: 12 Credits, Max: 20 Credits) *</span>
             <div class="course-list" id="courseList">
               
-              <label class="course-item">
-                <input type="checkbox" class="course-checkbox" value="CS301" data-name="Data Structures & Algorithms" data-credits="4" data-schedule="Mon & Wed | 9:00 AM" />
+              <label class="course-item" for="chk_CS301">
+                <input type="checkbox" id="chk_CS301" class="course-checkbox" value="CS301" data-name="Data Structures & Algorithms" data-credits="4" data-schedule="Mon & Wed | 9:00 AM" />
                 <div class="course-info">
                   <span class="course-title">CS301: Data Structures & Algorithms</span>
                   <span class="course-meta">Schedule: Mon & Wed | 9:00 AM</span>
@@ -492,8 +492,8 @@
                 <span class="credit-badge">4 Credits</span>
               </label>
 
-              <label class="course-item">
-                <input type="checkbox" class="course-checkbox" value="CS302" data-name="Database Management Systems" data-credits="4" data-schedule="Tue & Thu | 10:00 AM" />
+              <label class="course-item" for="chk_CS302">
+                <input type="checkbox" id="chk_CS302" class="course-checkbox" value="CS302" data-name="Database Management Systems" data-credits="4" data-schedule="Tue & Thu | 10:00 AM" />
                 <div class="course-info">
                   <span class="course-title">CS302: Database Management Systems</span>
                   <span class="course-meta">Schedule: Tue & Thu | 10:00 AM</span>
@@ -501,8 +501,8 @@
                 <span class="credit-badge">4 Credits</span>
               </label>
 
-              <label class="course-item">
-                <input type="checkbox" class="course-checkbox" value="CS303" data-name="Web Technologies & React" data-credits="3" data-schedule="Mon & Fri | 11:00 AM" />
+              <label class="course-item" for="chk_CS303">
+                <input type="checkbox" id="chk_CS303" class="course-checkbox" value="CS303" data-name="Web Technologies & React" data-credits="3" data-schedule="Mon & Fri | 11:00 AM" />
                 <div class="course-info">
                   <span class="course-title">CS303: Web Technologies & React</span>
                   <span class="course-meta">Schedule: Mon & Fri | 11:00 AM</span>
@@ -510,8 +510,8 @@
                 <span class="credit-badge">3 Credits</span>
               </label>
 
-              <label class="course-item">
-                <input type="checkbox" class="course-checkbox" value="CS304" data-name="Operating Systems" data-credits="4" data-schedule="Wed & Fri | 2:00 PM" />
+              <label class="course-item" for="chk_CS304">
+                <input type="checkbox" id="chk_CS304" class="course-checkbox" value="CS304" data-name="Operating Systems" data-credits="4" data-schedule="Wed & Fri | 2:00 PM" />
                 <div class="course-info">
                   <span class="course-title">CS304: Operating Systems</span>
                   <span class="course-meta">Schedule: Wed & Fri | 2:00 PM</span>
@@ -519,8 +519,8 @@
                 <span class="credit-badge">4 Credits</span>
               </label>
 
-              <label class="course-item">
-                <input type="checkbox" class="course-checkbox" value="MA301" data-name="Discrete Mathematics" data-credits="3" data-schedule="Tue & Thu | 2:00 PM" />
+              <label class="course-item" for="chk_MA301">
+                <input type="checkbox" id="chk_MA301" class="course-checkbox" value="MA301" data-name="Discrete Mathematics" data-credits="3" data-schedule="Tue & Thu | 2:00 PM" />
                 <div class="course-info">
                   <span class="course-title">MA301: Discrete Mathematics</span>
                   <span class="course-meta">Schedule: Tue & Thu | 2:00 PM</span>
@@ -528,8 +528,8 @@
                 <span class="credit-badge">3 Credits</span>
               </label>
 
-              <label class="course-item">
-                <input type="checkbox" class="course-checkbox" value="HS301" data-name="Professional Ethics & Communication" data-credits="2" data-schedule="Fri | 3:30 PM" />
+              <label class="course-item" for="chk_HS301">
+                <input type="checkbox" id="chk_HS301" class="course-checkbox" value="HS301" data-name="Professional Ethics & Communication" data-credits="2" data-schedule="Fri | 3:30 PM" />
                 <div class="course-info">
                   <span class="course-title">HS301: Professional Ethics & Communication</span>
                   <span class="course-meta">Schedule: Fri | 3:30 PM</span>
@@ -625,8 +625,8 @@
     const MIN_CREDITS = 12;
     const MAX_CREDITS = 20;
 
-    // Attach native change listeners to every checkbox
     const checkboxes = document.querySelectorAll('.course-checkbox');
+
     checkboxes.forEach((box) => {
       box.addEventListener('change', function () {
         this.closest('.course-item').classList.toggle('selected', this.checked);
@@ -634,7 +634,6 @@
       });
     });
 
-    // Live calculation & summary update
     function updateSummary() {
       let totalCredits = 0;
       const selected = [];
@@ -652,7 +651,6 @@
         }
       });
 
-      // Update credits & progress bar
       document.getElementById('totalCreditsDisplay').textContent = `${totalCredits} / ${MAX_CREDITS}`;
       const percentage = Math.min((totalCredits / MAX_CREDITS) * 100, 100);
       const progressFill = document.getElementById('creditProgress');
@@ -674,7 +672,6 @@
         statusText.style.color = '#64748b';
       }
 
-      // Update right-side schedule list
       document.getElementById('selectedHeading').textContent = `Selected Schedule (${selected.length})`;
       const listEl = document.getElementById('selectedCoursesList');
       listEl.innerHTML = '';
@@ -692,7 +689,6 @@
       return { totalCredits, selected };
     }
 
-    // Switch between Page 1 and Page 2
     function goToPage(pageNumber) {
       const page1 = document.getElementById('page1');
       const page2 = document.getElementById('page2');
@@ -713,7 +709,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Form submission & validation
     document.getElementById('enrollForm').addEventListener('submit', function (e) {
       e.preventDefault();
       document.querySelectorAll('.error-msg').forEach((el) => (el.textContent = ''));
@@ -749,7 +744,6 @@
 
       if (!isValid) return;
 
-      // Populate Page 2 Confirmation Receipt
       document.getElementById('refIdDisplay').textContent = 'CE-' + Math.floor(100000 + Math.random() * 900000);
       document.getElementById('dispName').textContent = name;
       document.getElementById('dispRoll').textContent = roll.toUpperCase();
