@@ -1,13 +1,9 @@
 <!DOCTYPE html>
-<!-- saved from url=(0074)file:///C:/Users/THARUN%20KRISHNA/Downloads/website%20for%20competion.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CourseEnroll+ | Online Course Registration</title>
-  <!-- Reliable Cloudflare CDNJS for React 18 & Babel -->
-  <script src="./CourseEnroll+ _ Online Course Registration part 3_files/react.production.min.js.download"></script>
-  <script src="./CourseEnroll+ _ Online Course Registration part 3_files/react-dom.production.min.js.download"></script>
-  <script src="./CourseEnroll+ _ Online Course Registration part 3_files/babel.min.js.download"></script>
   <style>
     :root {
       --primary: #1e40af;
@@ -40,6 +36,11 @@
       margin: 0 auto;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
     .app-header {
       text-align: center;
       margin-bottom: 1.5rem;
@@ -93,7 +94,7 @@
       color: var(--success);
     }
 
-    /* CSS Grid Main Layout */
+    /* CSS Grid Layout */
     .main-grid {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
@@ -151,6 +152,7 @@
       border-color: var(--primary);
     }
 
+    /* Course Cards */
     .course-list {
       display: flex;
       flex-direction: column;
@@ -184,7 +186,7 @@
       width: 18px;
       height: 18px;
       accent-color: var(--primary);
-      pointer-events: none;
+      cursor: pointer;
     }
 
     .course-info {
@@ -212,6 +214,7 @@
       border-radius: 6px;
     }
 
+    /* Summary Section */
     .summary-section {
       position: sticky;
       top: 1.5rem;
@@ -247,12 +250,15 @@
 
     .progress-fill {
       height: 100%;
+      width: 0%;
+      background: var(--primary);
       transition: width 0.3s ease, background-color 0.3s ease;
     }
 
     .credit-hint {
       font-size: 0.82rem;
       font-weight: 600;
+      color: var(--text-muted);
     }
 
     .selected-list-box h3 {
@@ -415,736 +421,373 @@
       }
     }
   </style>
-<script>"use strict";
-
-function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
-function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
-function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
-var _React = React,
-  useState = _React.useState;
-var COURSES_DATA = [{
-  code: "CS301",
-  name: "Data Structures & Algorithms",
-  credits: 4,
-  schedule: "Mon & Wed | 9:00 AM"
-}, {
-  code: "CS302",
-  name: "Database Management Systems",
-  credits: 4,
-  schedule: "Tue & Thu | 10:00 AM"
-}, {
-  code: "CS303",
-  name: "Web Technologies & React",
-  credits: 3,
-  schedule: "Mon & Fri | 11:00 AM"
-}, {
-  code: "CS304",
-  name: "Operating Systems",
-  credits: 4,
-  schedule: "Wed & Fri | 2:00 PM"
-}, {
-  code: "MA301",
-  name: "Discrete Mathematics",
-  credits: 3,
-  schedule: "Tue & Thu | 2:00 PM"
-}, {
-  code: "HS301",
-  name: "Professional Ethics & Communication",
-  credits: 2,
-  schedule: "Fri | 3:30 PM"
-}];
-var MIN_CREDITS = 12;
-var MAX_CREDITS = 20;
-function CourseEnrollApp() {
-  var _useState = useState("register"),
-    _useState2 = _slicedToArray(_useState, 2),
-    currentPage = _useState2[0],
-    setCurrentPage = _useState2[1];
-  var _useState3 = useState(""),
-    _useState4 = _slicedToArray(_useState3, 2),
-    studentName = _useState4[0],
-    setStudentName = _useState4[1];
-  var _useState5 = useState(""),
-    _useState6 = _slicedToArray(_useState5, 2),
-    rollNumber = _useState6[0],
-    setRollNumber = _useState6[1];
-  var _useState7 = useState(""),
-    _useState8 = _slicedToArray(_useState7, 2),
-    department = _useState8[0],
-    setDepartment = _useState8[1];
-  var _useState9 = useState(""),
-    _useState10 = _slicedToArray(_useState9, 2),
-    preferredSlot = _useState10[0],
-    setPreferredSlot = _useState10[1];
-  var _useState11 = useState([]),
-    _useState12 = _slicedToArray(_useState11, 2),
-    selectedCodes = _useState12[0],
-    setSelectedCodes = _useState12[1];
-  var _useState13 = useState({}),
-    _useState14 = _slicedToArray(_useState13, 2),
-    errors = _useState14[0],
-    setErrors = _useState14[1];
-  var _useState15 = useState(""),
-    _useState16 = _slicedToArray(_useState15, 2),
-    registrationId = _useState16[0],
-    setRegistrationId = _useState16[1];
-  var selectedCourses = COURSES_DATA.filter(function (course) {
-    return selectedCodes.includes(course.code);
-  });
-  var totalCredits = selectedCourses.reduce(function (sum, c) {
-    return sum + c.credits;
-  }, 0);
-  var handleCourseToggle = function handleCourseToggle(code) {
-    setSelectedCodes(function (prev) {
-      return prev.includes(code) ? prev.filter(function (item) {
-        return item !== code;
-      }) : [].concat(_toConsumableArray(prev), [code]);
-    });
-  };
-  var handleSubmit = function handleSubmit(e) {
-    e.preventDefault();
-    var newErrors = {};
-    if (studentName.trim().length < 3) {
-      newErrors.name = "Please enter a valid full name.";
-    }
-    if (!/^[a-zA-Z0-9]{4,12}$/.test(rollNumber.trim())) {
-      newErrors.roll = "Enter a valid alphanumeric roll number (e.g., 24CS101).";
-    }
-    if (!department) {
-      newErrors.dept = "Please select your department.";
-    }
-    if (!preferredSlot) {
-      newErrors.slot = "Please choose a preferred shift.";
-    }
-    if (totalCredits < MIN_CREDITS || totalCredits > MAX_CREDITS) {
-      newErrors.courses = "Total credits must be between ".concat(MIN_CREDITS, " and ").concat(MAX_CREDITS, " (currently ").concat(totalCredits, ").");
-    }
-    setErrors(newErrors);
-    if (Object.keys(newErrors).length === 0) {
-      setRegistrationId("CE-" + Math.floor(100000 + Math.random() * 900000));
-      setCurrentPage("confirmation");
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    }
-  };
-  var handleReset = function handleReset() {
-    setStudentName("");
-    setRollNumber("");
-    setDepartment("");
-    setPreferredSlot("");
-    setSelectedCodes([]);
-    setErrors({});
-  };
-  var handleNewRegistration = function handleNewRegistration() {
-    handleReset();
-    setCurrentPage("register");
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  };
-  var percentage = Math.min(totalCredits / MAX_CREDITS * 100, 100);
-  var progressColor = "#1e40af";
-  var statusMessage = "Select at least ".concat(MIN_CREDITS - totalCredits, " more credit(s).");
-  var statusColor = "#64748b";
-  if (totalCredits > MAX_CREDITS) {
-    progressColor = "#dc2626";
-    statusMessage = "Maximum limit exceeded by ".concat(totalCredits - MAX_CREDITS, " credit(s).");
-    statusColor = "#dc2626";
-  } else if (totalCredits >= MIN_CREDITS) {
-    progressColor = "#16a34a";
-    statusMessage = "Credit requirement satisfied!";
-    statusColor = "#16a34a";
-  }
-  return /*#__PURE__*/React.createElement("div", {
-    className: "container"
-  }, /*#__PURE__*/React.createElement("header", {
-    className: "app-header"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "logo-badge"
-  }, "CourseEnroll+"), /*#__PURE__*/React.createElement("h1", null, "Semester Course Registration"), /*#__PURE__*/React.createElement("p", null, "Select your subjects, verify your schedule, and confirm your credits.")), /*#__PURE__*/React.createElement("div", {
-    className: "step-bar"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "step-pill ".concat(currentPage === "register" ? "active" : "completed")
-  }, "1. Course Selection"), /*#__PURE__*/React.createElement("div", {
-    className: "step-pill ".concat(currentPage === "confirmation" ? "active" : "")
-  }, "2. Registration Confirmation")), currentPage === "register" && /*#__PURE__*/React.createElement("main", {
-    className: "main-grid"
-  }, /*#__PURE__*/React.createElement("section", {
-    className: "card form-section"
-  }, /*#__PURE__*/React.createElement("h2", null, "Student & Course Details"), /*#__PURE__*/React.createElement("form", {
-    onSubmit: handleSubmit,
-    noValidate: true
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "input-group-row"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "form-group"
-  }, /*#__PURE__*/React.createElement("label", {
-    htmlFor: "studentName"
-  }, "Full Name *"), /*#__PURE__*/React.createElement("input", {
-    type: "text",
-    id: "studentName",
-    placeholder: "e.g., Aarav Sharma",
-    value: studentName,
-    onChange: function onChange(e) {
-      return setStudentName(e.target.value);
-    }
-  }), /*#__PURE__*/React.createElement("small", {
-    className: "error-msg"
-  }, errors.name || "")), /*#__PURE__*/React.createElement("div", {
-    className: "form-group"
-  }, /*#__PURE__*/React.createElement("label", {
-    htmlFor: "rollNumber"
-  }, "Roll Number *"), /*#__PURE__*/React.createElement("input", {
-    type: "text",
-    id: "rollNumber",
-    placeholder: "e.g., 24CS101",
-    value: rollNumber,
-    onChange: function onChange(e) {
-      return setRollNumber(e.target.value);
-    }
-  }), /*#__PURE__*/React.createElement("small", {
-    className: "error-msg"
-  }, errors.roll || ""))), /*#__PURE__*/React.createElement("div", {
-    className: "input-group-row"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "form-group"
-  }, /*#__PURE__*/React.createElement("label", {
-    htmlFor: "department"
-  }, "Department *"), /*#__PURE__*/React.createElement("select", {
-    id: "department",
-    value: department,
-    onChange: function onChange(e) {
-      return setDepartment(e.target.value);
-    }
-  }, /*#__PURE__*/React.createElement("option", {
-    value: ""
-  }, "-- Select Department --"), /*#__PURE__*/React.createElement("option", {
-    value: "CSE"
-  }, "Computer Science & Engineering"), /*#__PURE__*/React.createElement("option", {
-    value: "ECE"
-  }, "Electronics & Communication"), /*#__PURE__*/React.createElement("option", {
-    value: "IT"
-  }, "Information Technology"), /*#__PURE__*/React.createElement("option", {
-    value: "AIDS"
-  }, "AI & Data Science")), /*#__PURE__*/React.createElement("small", {
-    className: "error-msg"
-  }, errors.dept || "")), /*#__PURE__*/React.createElement("div", {
-    className: "form-group"
-  }, /*#__PURE__*/React.createElement("label", {
-    htmlFor: "preferredSlot"
-  }, "Preferred Lab/Tutorial Shift *"), /*#__PURE__*/React.createElement("select", {
-    id: "preferredSlot",
-    value: preferredSlot,
-    onChange: function onChange(e) {
-      return setPreferredSlot(e.target.value);
-    }
-  }, /*#__PURE__*/React.createElement("option", {
-    value: ""
-  }, "-- Select Shift --"), /*#__PURE__*/React.createElement("option", {
-    value: "Morning (9:00 AM - 12:00 PM)"
-  }, "Morning (9:00 AM - 12:00 PM)"), /*#__PURE__*/React.createElement("option", {
-    value: "Afternoon (1:30 PM - 4:30 PM)"
-  }, "Afternoon (1:30 PM - 4:30 PM)")), /*#__PURE__*/React.createElement("small", {
-    className: "error-msg"
-  }, errors.slot || ""))), /*#__PURE__*/React.createElement("div", {
-    className: "form-group"
-  }, /*#__PURE__*/React.createElement("label", null, "Select Subjects (Min: ", MIN_CREDITS, " Credits, Max: ", MAX_CREDITS, " Credits) *"), /*#__PURE__*/React.createElement("div", {
-    className: "course-list"
-  }, COURSES_DATA.map(function (course) {
-    var isChecked = selectedCodes.includes(course.code);
-    return /*#__PURE__*/React.createElement("div", {
-      key: course.code,
-      onClick: function onClick() {
-        return handleCourseToggle(course.code);
-      },
-      className: "course-item ".concat(isChecked ? "selected" : "")
-    }, /*#__PURE__*/React.createElement("input", {
-      type: "checkbox",
-      checked: isChecked,
-      readOnly: true
-    }), /*#__PURE__*/React.createElement("div", {
-      className: "course-info"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "course-title"
-    }, course.code, ": ", course.name), /*#__PURE__*/React.createElement("span", {
-      className: "course-meta"
-    }, "Schedule: ", course.schedule)), /*#__PURE__*/React.createElement("span", {
-      className: "credit-badge"
-    }, course.credits, " Credits"));
-  })), /*#__PURE__*/React.createElement("small", {
-    className: "error-msg"
-  }, errors.courses || "")), /*#__PURE__*/React.createElement("div", {
-    className: "form-actions"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    className: "btn btn-secondary",
-    onClick: handleReset
-  }, "Clear Form"), /*#__PURE__*/React.createElement("button", {
-    type: "submit",
-    className: "btn btn-primary"
-  }, "Confirm & Go to Next Page \u2192")))), /*#__PURE__*/React.createElement("aside", {
-    className: "card summary-section"
-  }, /*#__PURE__*/React.createElement("h2", null, "Registration Summary"), /*#__PURE__*/React.createElement("div", {
-    className: "credit-meter-box"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "credit-header"
-  }, /*#__PURE__*/React.createElement("span", null, "Total Credits Selected"), /*#__PURE__*/React.createElement("span", {
-    className: "credit-count"
-  }, totalCredits, " / ", MAX_CREDITS)), /*#__PURE__*/React.createElement("div", {
-    className: "progress-bar"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "progress-fill",
-    style: {
-      width: "".concat(percentage, "%"),
-      backgroundColor: progressColor
-    }
-  })), /*#__PURE__*/React.createElement("p", {
-    className: "credit-hint",
-    style: {
-      color: statusColor
-    }
-  }, statusMessage)), /*#__PURE__*/React.createElement("div", {
-    className: "selected-list-box"
-  }, /*#__PURE__*/React.createElement("h3", null, "Selected Schedule (", selectedCourses.length, ")"), /*#__PURE__*/React.createElement("ul", {
-    className: "selected-list"
-  }, selectedCourses.length === 0 ? /*#__PURE__*/React.createElement("li", {
-    className: "empty-state"
-  }, "No subjects selected yet.") : selectedCourses.map(function (course) {
-    return /*#__PURE__*/React.createElement("li", {
-      key: course.code
-    }, /*#__PURE__*/React.createElement("strong", null, course.code), ": ", course.name, " (", course.credits, " Cr)", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("small", null, course.schedule));
-  }))))), currentPage === "confirmation" && /*#__PURE__*/React.createElement("section", {
-    className: "card confirmation-page"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "success-banner"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "success-icon"
-  }, "\u2713"), /*#__PURE__*/React.createElement("h2", null, "Course Registration Confirmed!"), /*#__PURE__*/React.createElement("p", {
-    style: {
-      color: "#64748b"
-    }
-  }, "Reference ID: ", /*#__PURE__*/React.createElement("strong", null, registrationId))), /*#__PURE__*/React.createElement("div", {
-    className: "student-details-grid"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "detail-item"
-  }, /*#__PURE__*/React.createElement("span", null, "Student Name"), /*#__PURE__*/React.createElement("strong", null, studentName)), /*#__PURE__*/React.createElement("div", {
-    className: "detail-item"
-  }, /*#__PURE__*/React.createElement("span", null, "Roll Number"), /*#__PURE__*/React.createElement("strong", null, rollNumber.toUpperCase())), /*#__PURE__*/React.createElement("div", {
-    className: "detail-item"
-  }, /*#__PURE__*/React.createElement("span", null, "Department"), /*#__PURE__*/React.createElement("strong", null, department)), /*#__PURE__*/React.createElement("div", {
-    className: "detail-item"
-  }, /*#__PURE__*/React.createElement("span", null, "Preferred Shift"), /*#__PURE__*/React.createElement("strong", null, preferredSlot))), /*#__PURE__*/React.createElement("h3", {
-    style: {
-      marginBottom: "0.75rem",
-      fontSize: "1.05rem"
-    }
-  }, "Enrolled Courses & Timetable"), /*#__PURE__*/React.createElement("table", {
-    className: "receipt-table"
-  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Course Code"), /*#__PURE__*/React.createElement("th", null, "Subject Name"), /*#__PURE__*/React.createElement("th", null, "Schedule"), /*#__PURE__*/React.createElement("th", null, "Credits"))), /*#__PURE__*/React.createElement("tbody", null, selectedCourses.map(function (course) {
-    return /*#__PURE__*/React.createElement("tr", {
-      key: course.code
-    }, /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("strong", null, course.code)), /*#__PURE__*/React.createElement("td", null, course.name), /*#__PURE__*/React.createElement("td", null, course.schedule), /*#__PURE__*/React.createElement("td", null, course.credits));
-  }), /*#__PURE__*/React.createElement("tr", {
-    style: {
-      background: "#f8fafc",
-      fontWeight: "bold"
-    }
-  }, /*#__PURE__*/React.createElement("td", {
-    colSpan: "3",
-    style: {
-      textAlign: "right"
-    }
-  }, "Total Registered Credits:"), /*#__PURE__*/React.createElement("td", {
-    style: {
-      color: "var(--primary)"
-    }
-  }, totalCredits)))), /*#__PURE__*/React.createElement("div", {
-    className: "receipt-footer"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    className: "btn btn-secondary",
-    onClick: function onClick() {
-      return setCurrentPage("register");
-    }
-  }, "\u2190 Back to Edit Courses"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: "0.75rem"
-    }
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    className: "btn btn-secondary",
-    onClick: function onClick() {
-      return window.print();
-    }
-  }, "Print Slip"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    className: "btn btn-primary",
-    onClick: handleNewRegistration
-  }, "New Registration")))));
-}
-var root = ReactDOM.createRoot(document.getElementById("root"));
-root.render( /*#__PURE__*/React.createElement(CourseEnrollApp, null));
-//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJfUmVhY3QiLCJSZWFjdCIsInVzZVN0YXRlIiwiQ09VUlNFU19EQVRBIiwiY29kZSIsIm5hbWUiLCJjcmVkaXRzIiwic2NoZWR1bGUiLCJNSU5fQ1JFRElUUyIsIk1BWF9DUkVESVRTIiwiQ291cnNlRW5yb2xsQXBwIiwiX3VzZVN0YXRlIiwiX3VzZVN0YXRlMiIsIl9zbGljZWRUb0FycmF5IiwiY3VycmVudFBhZ2UiLCJzZXRDdXJyZW50UGFnZSIsIl91c2VTdGF0ZTMiLCJfdXNlU3RhdGU0Iiwic3R1ZGVudE5hbWUiLCJzZXRTdHVkZW50TmFtZSIsIl91c2VTdGF0ZTUiLCJfdXNlU3RhdGU2Iiwicm9sbE51bWJlciIsInNldFJvbGxOdW1iZXIiLCJfdXNlU3RhdGU3IiwiX3VzZVN0YXRlOCIsImRlcGFydG1lbnQiLCJzZXREZXBhcnRtZW50IiwiX3VzZVN0YXRlOSIsIl91c2VTdGF0ZTEwIiwicHJlZmVycmVkU2xvdCIsInNldFByZWZlcnJlZFNsb3QiLCJfdXNlU3RhdGUxMSIsIl91c2VTdGF0ZTEyIiwic2VsZWN0ZWRDb2RlcyIsInNldFNlbGVjdGVkQ29kZXMiLCJfdXNlU3RhdGUxMyIsIl91c2VTdGF0ZTE0IiwiZXJyb3JzIiwic2V0RXJyb3JzIiwiX3VzZVN0YXRlMTUiLCJfdXNlU3RhdGUxNiIsInJlZ2lzdHJhdGlvbklkIiwic2V0UmVnaXN0cmF0aW9uSWQiLCJzZWxlY3RlZENvdXJzZXMiLCJmaWx0ZXIiLCJjb3Vyc2UiLCJpbmNsdWRlcyIsInRvdGFsQ3JlZGl0cyIsInJlZHVjZSIsInN1bSIsImMiLCJoYW5kbGVDb3Vyc2VUb2dnbGUiLCJwcmV2IiwiaXRlbSIsImNvbmNhdCIsIl90b0NvbnN1bWFibGVBcnJheSIsImhhbmRsZVN1Ym1pdCIsImUiLCJwcmV2ZW50RGVmYXVsdCIsIm5ld0Vycm9ycyIsInRyaW0iLCJsZW5ndGgiLCJ0ZXN0Iiwicm9sbCIsImRlcHQiLCJzbG90IiwiY291cnNlcyIsIk9iamVjdCIsImtleXMiLCJNYXRoIiwiZmxvb3IiLCJyYW5kb20iLCJ3aW5kb3ciLCJzY3JvbGxUbyIsInRvcCIsImJlaGF2aW9yIiwiaGFuZGxlUmVzZXQiLCJoYW5kbGVOZXdSZWdpc3RyYXRpb24iLCJwZXJjZW50YWdlIiwibWluIiwicHJvZ3Jlc3NDb2xvciIsInN0YXR1c01lc3NhZ2UiLCJzdGF0dXNDb2xvciIsImNyZWF0ZUVsZW1lbnQiLCJjbGFzc05hbWUiLCJvblN1Ym1pdCIsIm5vVmFsaWRhdGUiLCJodG1sRm9yIiwidHlwZSIsImlkIiwicGxhY2Vob2xkZXIiLCJ2YWx1ZSIsIm9uQ2hhbmdlIiwidGFyZ2V0IiwibWFwIiwiaXNDaGVja2VkIiwia2V5Iiwib25DbGljayIsImNoZWNrZWQiLCJyZWFkT25seSIsInN0eWxlIiwid2lkdGgiLCJiYWNrZ3JvdW5kQ29sb3IiLCJjb2xvciIsInRvVXBwZXJDYXNlIiwibWFyZ2luQm90dG9tIiwiZm9udFNpemUiLCJiYWNrZ3JvdW5kIiwiZm9udFdlaWdodCIsImNvbFNwYW4iLCJ0ZXh0QWxpZ24iLCJkaXNwbGF5IiwiZ2FwIiwicHJpbnQiLCJyb290IiwiUmVhY3RET00iLCJjcmVhdGVSb290IiwiZG9jdW1lbnQiLCJnZXRFbGVtZW50QnlJZCIsInJlbmRlciJdLCJzb3VyY2VzIjpbIklubGluZSBCYWJlbCBzY3JpcHQiXSwic291cmNlc0NvbnRlbnQiOlsiXG4gICAgY29uc3QgeyB1c2VTdGF0ZSB9ID0gUmVhY3Q7XG5cbiAgICBjb25zdCBDT1VSU0VTX0RBVEEgPSBbXG4gICAgICB7IGNvZGU6IFwiQ1MzMDFcIiwgbmFtZTogXCJEYXRhIFN0cnVjdHVyZXMgJiBBbGdvcml0aG1zXCIsIGNyZWRpdHM6IDQsIHNjaGVkdWxlOiBcIk1vbiAmIFdlZCB8IDk6MDAgQU1cIiB9LFxuICAgICAgeyBjb2RlOiBcIkNTMzAyXCIsIG5hbWU6IFwiRGF0YWJhc2UgTWFuYWdlbWVudCBTeXN0ZW1zXCIsIGNyZWRpdHM6IDQsIHNjaGVkdWxlOiBcIlR1ZSAmIFRodSB8IDEwOjAwIEFNXCIgfSxcbiAgICAgIHsgY29kZTogXCJDUzMwM1wiLCBuYW1lOiBcIldlYiBUZWNobm9sb2dpZXMgJiBSZWFjdFwiLCBjcmVkaXRzOiAzLCBzY2hlZHVsZTogXCJNb24gJiBGcmkgfCAxMTowMCBBTVwiIH0sXG4gICAgICB7IGNvZGU6IFwiQ1MzMDRcIiwgbmFtZTogXCJPcGVyYXRpbmcgU3lzdGVtc1wiLCBjcmVkaXRzOiA0LCBzY2hlZHVsZTogXCJXZWQgJiBGcmkgfCAyOjAwIFBNXCIgfSxcbiAgICAgIHsgY29kZTogXCJNQTMwMVwiLCBuYW1lOiBcIkRpc2NyZXRlIE1hdGhlbWF0aWNzXCIsIGNyZWRpdHM6IDMsIHNjaGVkdWxlOiBcIlR1ZSAmIFRodSB8IDI6MDAgUE1cIiB9LFxuICAgICAgeyBjb2RlOiBcIkhTMzAxXCIsIG5hbWU6IFwiUHJvZmVzc2lvbmFsIEV0aGljcyAmIENvbW11bmljYXRpb25cIiwgY3JlZGl0czogMiwgc2NoZWR1bGU6IFwiRnJpIHwgMzozMCBQTVwiIH1cbiAgICBdO1xuXG4gICAgY29uc3QgTUlOX0NSRURJVFMgPSAxMjtcbiAgICBjb25zdCBNQVhfQ1JFRElUUyA9IDIwO1xuXG4gICAgZnVuY3Rpb24gQ291cnNlRW5yb2xsQXBwKCkge1xuICAgICAgY29uc3QgW2N1cnJlbnRQYWdlLCBzZXRDdXJyZW50UGFnZV0gPSB1c2VTdGF0ZShcInJlZ2lzdGVyXCIpO1xuICAgICAgY29uc3QgW3N0dWRlbnROYW1lLCBzZXRTdHVkZW50TmFtZV0gPSB1c2VTdGF0ZShcIlwiKTtcbiAgICAgIGNvbnN0IFtyb2xsTnVtYmVyLCBzZXRSb2xsTnVtYmVyXSA9IHVzZVN0YXRlKFwiXCIpO1xuICAgICAgY29uc3QgW2RlcGFydG1lbnQsIHNldERlcGFydG1lbnRdID0gdXNlU3RhdGUoXCJcIik7XG4gICAgICBjb25zdCBbcHJlZmVycmVkU2xvdCwgc2V0UHJlZmVycmVkU2xvdF0gPSB1c2VTdGF0ZShcIlwiKTtcbiAgICAgIGNvbnN0IFtzZWxlY3RlZENvZGVzLCBzZXRTZWxlY3RlZENvZGVzXSA9IHVzZVN0YXRlKFtdKTtcbiAgICAgIGNvbnN0IFtlcnJvcnMsIHNldEVycm9yc10gPSB1c2VTdGF0ZSh7fSk7XG4gICAgICBjb25zdCBbcmVnaXN0cmF0aW9uSWQsIHNldFJlZ2lzdHJhdGlvbklkXSA9IHVzZVN0YXRlKFwiXCIpO1xuXG4gICAgICBjb25zdCBzZWxlY3RlZENvdXJzZXMgPSBDT1VSU0VTX0RBVEEuZmlsdGVyKChjb3Vyc2UpID0+XG4gICAgICAgIHNlbGVjdGVkQ29kZXMuaW5jbHVkZXMoY291cnNlLmNvZGUpXG4gICAgICApO1xuICAgICAgY29uc3QgdG90YWxDcmVkaXRzID0gc2VsZWN0ZWRDb3Vyc2VzLnJlZHVjZSgoc3VtLCBjKSA9PiBzdW0gKyBjLmNyZWRpdHMsIDApO1xuXG4gICAgICBjb25zdCBoYW5kbGVDb3Vyc2VUb2dnbGUgPSAoY29kZSkgPT4ge1xuICAgICAgICBzZXRTZWxlY3RlZENvZGVzKChwcmV2KSA9PlxuICAgICAgICAgIHByZXYuaW5jbHVkZXMoY29kZSkgPyBwcmV2LmZpbHRlcigoaXRlbSkgPT4gaXRlbSAhPT0gY29kZSkgOiBbLi4ucHJldiwgY29kZV1cbiAgICAgICAgKTtcbiAgICAgIH07XG5cbiAgICAgIGNvbnN0IGhhbmRsZVN1Ym1pdCA9IChlKSA9PiB7XG4gICAgICAgIGUucHJldmVudERlZmF1bHQoKTtcbiAgICAgICAgY29uc3QgbmV3RXJyb3JzID0ge307XG5cbiAgICAgICAgaWYgKHN0dWRlbnROYW1lLnRyaW0oKS5sZW5ndGggPCAzKSB7XG4gICAgICAgICAgbmV3RXJyb3JzLm5hbWUgPSBcIlBsZWFzZSBlbnRlciBhIHZhbGlkIGZ1bGwgbmFtZS5cIjtcbiAgICAgICAgfVxuICAgICAgICBpZiAoIS9eW2EtekEtWjAtOV17NCwxMn0kLy50ZXN0KHJvbGxOdW1iZXIudHJpbSgpKSkge1xuICAgICAgICAgIG5ld0Vycm9ycy5yb2xsID0gXCJFbnRlciBhIHZhbGlkIGFscGhhbnVtZXJpYyByb2xsIG51bWJlciAoZS5nLiwgMjRDUzEwMSkuXCI7XG4gICAgICAgIH1cbiAgICAgICAgaWYgKCFkZXBhcnRtZW50KSB7XG4gICAgICAgICAgbmV3RXJyb3JzLmRlcHQgPSBcIlBsZWFzZSBzZWxlY3QgeW91ciBkZXBhcnRtZW50LlwiO1xuICAgICAgICB9XG4gICAgICAgIGlmICghcHJlZmVycmVkU2xvdCkge1xuICAgICAgICAgIG5ld0Vycm9ycy5zbG90ID0gXCJQbGVhc2UgY2hvb3NlIGEgcHJlZmVycmVkIHNoaWZ0LlwiO1xuICAgICAgICB9XG4gICAgICAgIGlmICh0b3RhbENyZWRpdHMgPCBNSU5fQ1JFRElUUyB8fCB0b3RhbENyZWRpdHMgPiBNQVhfQ1JFRElUUykge1xuICAgICAgICAgIG5ld0Vycm9ycy5jb3Vyc2VzID0gYFRvdGFsIGNyZWRpdHMgbXVzdCBiZSBiZXR3ZWVuICR7TUlOX0NSRURJVFN9IGFuZCAke01BWF9DUkVESVRTfSAoY3VycmVudGx5ICR7dG90YWxDcmVkaXRzfSkuYDtcbiAgICAgICAgfVxuXG4gICAgICAgIHNldEVycm9ycyhuZXdFcnJvcnMpO1xuXG4gICAgICAgIGlmIChPYmplY3Qua2V5cyhuZXdFcnJvcnMpLmxlbmd0aCA9PT0gMCkge1xuICAgICAgICAgIHNldFJlZ2lzdHJhdGlvbklkKFwiQ0UtXCIgKyBNYXRoLmZsb29yKDEwMDAwMCArIE1hdGgucmFuZG9tKCkgKiA5MDAwMDApKTtcbiAgICAgICAgICBzZXRDdXJyZW50UGFnZShcImNvbmZpcm1hdGlvblwiKTtcbiAgICAgICAgICB3aW5kb3cuc2Nyb2xsVG8oeyB0b3A6IDAsIGJlaGF2aW9yOiBcInNtb290aFwiIH0pO1xuICAgICAgICB9XG4gICAgICB9O1xuXG4gICAgICBjb25zdCBoYW5kbGVSZXNldCA9ICgpID0+IHtcbiAgICAgICAgc2V0U3R1ZGVudE5hbWUoXCJcIik7XG4gICAgICAgIHNldFJvbGxOdW1iZXIoXCJcIik7XG4gICAgICAgIHNldERlcGFydG1lbnQoXCJcIik7XG4gICAgICAgIHNldFByZWZlcnJlZFNsb3QoXCJcIik7XG4gICAgICAgIHNldFNlbGVjdGVkQ29kZXMoW10pO1xuICAgICAgICBzZXRFcnJvcnMoe30pO1xuICAgICAgfTtcblxuICAgICAgY29uc3QgaGFuZGxlTmV3UmVnaXN0cmF0aW9uID0gKCkgPT4ge1xuICAgICAgICBoYW5kbGVSZXNldCgpO1xuICAgICAgICBzZXRDdXJyZW50UGFnZShcInJlZ2lzdGVyXCIpO1xuICAgICAgICB3aW5kb3cuc2Nyb2xsVG8oeyB0b3A6IDAsIGJlaGF2aW9yOiBcInNtb290aFwiIH0pO1xuICAgICAgfTtcblxuICAgICAgY29uc3QgcGVyY2VudGFnZSA9IE1hdGgubWluKCh0b3RhbENyZWRpdHMgLyBNQVhfQ1JFRElUUykgKiAxMDAsIDEwMCk7XG4gICAgICBsZXQgcHJvZ3Jlc3NDb2xvciA9IFwiIzFlNDBhZlwiO1xuICAgICAgbGV0IHN0YXR1c01lc3NhZ2UgPSBgU2VsZWN0IGF0IGxlYXN0ICR7TUlOX0NSRURJVFMgLSB0b3RhbENyZWRpdHN9IG1vcmUgY3JlZGl0KHMpLmA7XG4gICAgICBsZXQgc3RhdHVzQ29sb3IgPSBcIiM2NDc0OGJcIjtcblxuICAgICAgaWYgKHRvdGFsQ3JlZGl0cyA+IE1BWF9DUkVESVRTKSB7XG4gICAgICAgIHByb2dyZXNzQ29sb3IgPSBcIiNkYzI2MjZcIjtcbiAgICAgICAgc3RhdHVzTWVzc2FnZSA9IGBNYXhpbXVtIGxpbWl0IGV4Y2VlZGVkIGJ5ICR7dG90YWxDcmVkaXRzIC0gTUFYX0NSRURJVFN9IGNyZWRpdChzKS5gO1xuICAgICAgICBzdGF0dXNDb2xvciA9IFwiI2RjMjYyNlwiO1xuICAgICAgfSBlbHNlIGlmICh0b3RhbENyZWRpdHMgPj0gTUlOX0NSRURJVFMpIHtcbiAgICAgICAgcHJvZ3Jlc3NDb2xvciA9IFwiIzE2YTM0YVwiO1xuICAgICAgICBzdGF0dXNNZXNzYWdlID0gXCJDcmVkaXQgcmVxdWlyZW1lbnQgc2F0aXNmaWVkIVwiO1xuICAgICAgICBzdGF0dXNDb2xvciA9IFwiIzE2YTM0YVwiO1xuICAgICAgfVxuXG4gICAgICByZXR1cm4gKFxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImNvbnRhaW5lclwiPlxuICAgICAgICAgIDxoZWFkZXIgY2xhc3NOYW1lPVwiYXBwLWhlYWRlclwiPlxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJsb2dvLWJhZGdlXCI+Q291cnNlRW5yb2xsKzwvZGl2PlxuICAgICAgICAgICAgPGgxPlNlbWVzdGVyIENvdXJzZSBSZWdpc3RyYXRpb248L2gxPlxuICAgICAgICAgICAgPHA+U2VsZWN0IHlvdXIgc3ViamVjdHMsIHZlcmlmeSB5b3VyIHNjaGVkdWxlLCBhbmQgY29uZmlybSB5b3VyIGNyZWRpdHMuPC9wPlxuICAgICAgICAgIDwvaGVhZGVyPlxuXG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJzdGVwLWJhclwiPlxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9e2BzdGVwLXBpbGwgJHtjdXJyZW50UGFnZSA9PT0gXCJyZWdpc3RlclwiID8gXCJhY3RpdmVcIiA6IFwiY29tcGxldGVkXCJ9YH0+XG4gICAgICAgICAgICAgIDEuIENvdXJzZSBTZWxlY3Rpb25cbiAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9e2BzdGVwLXBpbGwgJHtjdXJyZW50UGFnZSA9PT0gXCJjb25maXJtYXRpb25cIiA/IFwiYWN0aXZlXCIgOiBcIlwifWB9PlxuICAgICAgICAgICAgICAyLiBSZWdpc3RyYXRpb24gQ29uZmlybWF0aW9uXG4gICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8L2Rpdj5cblxuICAgICAgICAgIHtjdXJyZW50UGFnZSA9PT0gXCJyZWdpc3RlclwiICYmIChcbiAgICAgICAgICAgIDxtYWluIGNsYXNzTmFtZT1cIm1haW4tZ3JpZFwiPlxuICAgICAgICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9XCJjYXJkIGZvcm0tc2VjdGlvblwiPlxuICAgICAgICAgICAgICAgIDxoMj5TdHVkZW50ICYgQ291cnNlIERldGFpbHM8L2gyPlxuICAgICAgICAgICAgICAgIDxmb3JtIG9uU3VibWl0PXtoYW5kbGVTdWJtaXR9IG5vVmFsaWRhdGU+XG4gICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImlucHV0LWdyb3VwLXJvd1wiPlxuICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZvcm0tZ3JvdXBcIj5cbiAgICAgICAgICAgICAgICAgICAgICA8bGFiZWwgaHRtbEZvcj1cInN0dWRlbnROYW1lXCI+RnVsbCBOYW1lICo8L2xhYmVsPlxuICAgICAgICAgICAgICAgICAgICAgIDxpbnB1dFxuICAgICAgICAgICAgICAgICAgICAgICAgdHlwZT1cInRleHRcIlxuICAgICAgICAgICAgICAgICAgICAgICAgaWQ9XCJzdHVkZW50TmFtZVwiXG4gICAgICAgICAgICAgICAgICAgICAgICBwbGFjZWhvbGRlcj1cImUuZy4sIEFhcmF2IFNoYXJtYVwiXG4gICAgICAgICAgICAgICAgICAgICAgICB2YWx1ZT17c3R1ZGVudE5hbWV9XG4gICAgICAgICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KGUpID0+IHNldFN0dWRlbnROYW1lKGUudGFyZ2V0LnZhbHVlKX1cbiAgICAgICAgICAgICAgICAgICAgICAvPlxuICAgICAgICAgICAgICAgICAgICAgIDxzbWFsbCBjbGFzc05hbWU9XCJlcnJvci1tc2dcIj57ZXJyb3JzLm5hbWUgfHwgXCJcIn08L3NtYWxsPlxuICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cblxuICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZvcm0tZ3JvdXBcIj5cbiAgICAgICAgICAgICAgICAgICAgICA8bGFiZWwgaHRtbEZvcj1cInJvbGxOdW1iZXJcIj5Sb2xsIE51bWJlciAqPC9sYWJlbD5cbiAgICAgICAgICAgICAgICAgICAgICA8aW5wdXRcbiAgICAgICAgICAgICAgICAgICAgICAgIHR5cGU9XCJ0ZXh0XCJcbiAgICAgICAgICAgICAgICAgICAgICAgIGlkPVwicm9sbE51bWJlclwiXG4gICAgICAgICAgICAgICAgICAgICAgICBwbGFjZWhvbGRlcj1cImUuZy4sIDI0Q1MxMDFcIlxuICAgICAgICAgICAgICAgICAgICAgICAgdmFsdWU9e3JvbGxOdW1iZXJ9XG4gICAgICAgICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KGUpID0+IHNldFJvbGxOdW1iZXIoZS50YXJnZXQudmFsdWUpfVxuICAgICAgICAgICAgICAgICAgICAgIC8+XG4gICAgICAgICAgICAgICAgICAgICAgPHNtYWxsIGNsYXNzTmFtZT1cImVycm9yLW1zZ1wiPntlcnJvcnMucm9sbCB8fCBcIlwifTwvc21hbGw+XG4gICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiaW5wdXQtZ3JvdXAtcm93XCI+XG4gICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZm9ybS1ncm91cFwiPlxuICAgICAgICAgICAgICAgICAgICAgIDxsYWJlbCBodG1sRm9yPVwiZGVwYXJ0bWVudFwiPkRlcGFydG1lbnQgKjwvbGFiZWw+XG4gICAgICAgICAgICAgICAgICAgICAgPHNlbGVjdFxuICAgICAgICAgICAgICAgICAgICAgICAgaWQ9XCJkZXBhcnRtZW50XCJcbiAgICAgICAgICAgICAgICAgICAgICAgIHZhbHVlPXtkZXBhcnRtZW50fVxuICAgICAgICAgICAgICAgICAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiBzZXREZXBhcnRtZW50KGUudGFyZ2V0LnZhbHVlKX1cbiAgICAgICAgICAgICAgICAgICAgICA+XG4gICAgICAgICAgICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPVwiXCI+LS0gU2VsZWN0IERlcGFydG1lbnQgLS08L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJDU0VcIj5Db21wdXRlciBTY2llbmNlICYgRW5naW5lZXJpbmc8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJFQ0VcIj5FbGVjdHJvbmljcyAmIENvbW11bmljYXRpb248L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJJVFwiPkluZm9ybWF0aW9uIFRlY2hub2xvZ3k8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJBSURTXCI+QUkgJiBEYXRhIFNjaWVuY2U8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICA8L3NlbGVjdD5cbiAgICAgICAgICAgICAgICAgICAgICA8c21hbGwgY2xhc3NOYW1lPVwiZXJyb3ItbXNnXCI+e2Vycm9ycy5kZXB0IHx8IFwiXCJ9PC9zbWFsbD5cbiAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmb3JtLWdyb3VwXCI+XG4gICAgICAgICAgICAgICAgICAgICAgPGxhYmVsIGh0bWxGb3I9XCJwcmVmZXJyZWRTbG90XCI+UHJlZmVycmVkIExhYi9UdXRvcmlhbCBTaGlmdCAqPC9sYWJlbD5cbiAgICAgICAgICAgICAgICAgICAgICA8c2VsZWN0XG4gICAgICAgICAgICAgICAgICAgICAgICBpZD1cInByZWZlcnJlZFNsb3RcIlxuICAgICAgICAgICAgICAgICAgICAgICAgdmFsdWU9e3ByZWZlcnJlZFNsb3R9XG4gICAgICAgICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KGUpID0+IHNldFByZWZlcnJlZFNsb3QoZS50YXJnZXQudmFsdWUpfVxuICAgICAgICAgICAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJcIj4tLSBTZWxlY3QgU2hpZnQgLS08L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9XCJNb3JuaW5nICg5OjAwIEFNIC0gMTI6MDAgUE0pXCI+TW9ybmluZyAoOTowMCBBTSAtIDEyOjAwIFBNKTwvb3B0aW9uPlxuICAgICAgICAgICAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT1cIkFmdGVybm9vbiAoMTozMCBQTSAtIDQ6MzAgUE0pXCI+QWZ0ZXJub29uICgxOjMwIFBNIC0gNDozMCBQTSk8L29wdGlvbj5cbiAgICAgICAgICAgICAgICAgICAgICA8L3NlbGVjdD5cbiAgICAgICAgICAgICAgICAgICAgICA8c21hbGwgY2xhc3NOYW1lPVwiZXJyb3ItbXNnXCI+e2Vycm9ycy5zbG90IHx8IFwiXCJ9PC9zbWFsbD5cbiAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICA8L2Rpdj5cblxuICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmb3JtLWdyb3VwXCI+XG4gICAgICAgICAgICAgICAgICAgIDxsYWJlbD5TZWxlY3QgU3ViamVjdHMgKE1pbjoge01JTl9DUkVESVRTfSBDcmVkaXRzLCBNYXg6IHtNQVhfQ1JFRElUU30gQ3JlZGl0cykgKjwvbGFiZWw+XG4gICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY291cnNlLWxpc3RcIj5cbiAgICAgICAgICAgICAgICAgICAgICB7Q09VUlNFU19EQVRBLm1hcCgoY291cnNlKSA9PiB7XG4gICAgICAgICAgICAgICAgICAgICAgICBjb25zdCBpc0NoZWNrZWQgPSBzZWxlY3RlZENvZGVzLmluY2x1ZGVzKGNvdXJzZS5jb2RlKTtcbiAgICAgICAgICAgICAgICAgICAgICAgIHJldHVybiAoXG4gICAgICAgICAgICAgICAgICAgICAgICAgIDxkaXZcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICBrZXk9e2NvdXJzZS5jb2RlfVxuICAgICAgICAgICAgICAgICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IGhhbmRsZUNvdXJzZVRvZ2dsZShjb3Vyc2UuY29kZSl9XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPXtgY291cnNlLWl0ZW0gJHtpc0NoZWNrZWQgPyBcInNlbGVjdGVkXCIgOiBcIlwifWB9XG4gICAgICAgICAgICAgICAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8aW5wdXRcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHR5cGU9XCJjaGVja2JveFwiXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjaGVja2VkPXtpc0NoZWNrZWR9XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICByZWFkT25seVxuICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJjb3Vyc2UtaW5mb1wiPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiY291cnNlLXRpdGxlXCI+XG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHtjb3Vyc2UuY29kZX06IHtjb3Vyc2UubmFtZX1cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImNvdXJzZS1tZXRhXCI+U2NoZWR1bGU6IHtjb3Vyc2Uuc2NoZWR1bGV9PC9zcGFuPlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImNyZWRpdC1iYWRnZVwiPntjb3Vyc2UuY3JlZGl0c30gQ3JlZGl0czwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICAgICAgICAgICAgICApO1xuICAgICAgICAgICAgICAgICAgICAgIH0pfVxuICAgICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgICAgPHNtYWxsIGNsYXNzTmFtZT1cImVycm9yLW1zZ1wiPntlcnJvcnMuY291cnNlcyB8fCBcIlwifTwvc21hbGw+XG4gICAgICAgICAgICAgICAgICA8L2Rpdj5cblxuICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmb3JtLWFjdGlvbnNcIj5cbiAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPVwiYnV0dG9uXCIgY2xhc3NOYW1lPVwiYnRuIGJ0bi1zZWNvbmRhcnlcIiBvbkNsaWNrPXtoYW5kbGVSZXNldH0+XG4gICAgICAgICAgICAgICAgICAgICAgQ2xlYXIgRm9ybVxuICAgICAgICAgICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPVwic3VibWl0XCIgY2xhc3NOYW1lPVwiYnRuIGJ0bi1wcmltYXJ5XCI+XG4gICAgICAgICAgICAgICAgICAgICAgQ29uZmlybSAmIEdvIHRvIE5leHQgUGFnZSDihpJcbiAgICAgICAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICA8L2Zvcm0+XG4gICAgICAgICAgICAgIDwvc2VjdGlvbj5cblxuICAgICAgICAgICAgICA8YXNpZGUgY2xhc3NOYW1lPVwiY2FyZCBzdW1tYXJ5LXNlY3Rpb25cIj5cbiAgICAgICAgICAgICAgICA8aDI+UmVnaXN0cmF0aW9uIFN1bW1hcnk8L2gyPlxuICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiY3JlZGl0LW1ldGVyLWJveFwiPlxuICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJjcmVkaXQtaGVhZGVyXCI+XG4gICAgICAgICAgICAgICAgICAgIDxzcGFuPlRvdGFsIENyZWRpdHMgU2VsZWN0ZWQ8L3NwYW4+XG4gICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImNyZWRpdC1jb3VudFwiPlxuICAgICAgICAgICAgICAgICAgICAgIHt0b3RhbENyZWRpdHN9IC8ge01BWF9DUkVESVRTfVxuICAgICAgICAgICAgICAgICAgICA8L3NwYW4+XG4gICAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicHJvZ3Jlc3MtYmFyXCI+XG4gICAgICAgICAgICAgICAgICAgIDxkaXZcbiAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJwcm9ncmVzcy1maWxsXCJcbiAgICAgICAgICAgICAgICAgICAgICBzdHlsZT17eyB3aWR0aDogYCR7cGVyY2VudGFnZX0lYCwgYmFja2dyb3VuZENvbG9yOiBwcm9ncmVzc0NvbG9yIH19XG4gICAgICAgICAgICAgICAgICAgID48L2Rpdj5cbiAgICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPVwiY3JlZGl0LWhpbnRcIiBzdHlsZT17eyBjb2xvcjogc3RhdHVzQ29sb3IgfX0+XG4gICAgICAgICAgICAgICAgICAgIHtzdGF0dXNNZXNzYWdlfVxuICAgICAgICAgICAgICAgICAgPC9wPlxuICAgICAgICAgICAgICAgIDwvZGl2PlxuXG4gICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJzZWxlY3RlZC1saXN0LWJveFwiPlxuICAgICAgICAgICAgICAgICAgPGgzPlNlbGVjdGVkIFNjaGVkdWxlICh7c2VsZWN0ZWRDb3Vyc2VzLmxlbmd0aH0pPC9oMz5cbiAgICAgICAgICAgICAgICAgIDx1bCBjbGFzc05hbWU9XCJzZWxlY3RlZC1saXN0XCI+XG4gICAgICAgICAgICAgICAgICAgIHtzZWxlY3RlZENvdXJzZXMubGVuZ3RoID09PSAwID8gKFxuICAgICAgICAgICAgICAgICAgICAgIDxsaSBjbGFzc05hbWU9XCJlbXB0eS1zdGF0ZVwiPk5vIHN1YmplY3RzIHNlbGVjdGVkIHlldC48L2xpPlxuICAgICAgICAgICAgICAgICAgICApIDogKFxuICAgICAgICAgICAgICAgICAgICAgIHNlbGVjdGVkQ291cnNlcy5tYXAoKGNvdXJzZSkgPT4gKFxuICAgICAgICAgICAgICAgICAgICAgICAgPGxpIGtleT17Y291cnNlLmNvZGV9PlxuICAgICAgICAgICAgICAgICAgICAgICAgICA8c3Ryb25nPntjb3Vyc2UuY29kZX08L3N0cm9uZz46IHtjb3Vyc2UubmFtZX0gKHtjb3Vyc2UuY3JlZGl0c30gQ3IpXG4gICAgICAgICAgICAgICAgICAgICAgICAgIDxiciAvPlxuICAgICAgICAgICAgICAgICAgICAgICAgICA8c21hbGw+e2NvdXJzZS5zY2hlZHVsZX08L3NtYWxsPlxuICAgICAgICAgICAgICAgICAgICAgICAgPC9saT5cbiAgICAgICAgICAgICAgICAgICAgICApKVxuICAgICAgICAgICAgICAgICAgICApfVxuICAgICAgICAgICAgICAgICAgPC91bD5cbiAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgPC9hc2lkZT5cbiAgICAgICAgICAgIDwvbWFpbj5cbiAgICAgICAgICApfVxuXG4gICAgICAgICAge2N1cnJlbnRQYWdlID09PSBcImNvbmZpcm1hdGlvblwiICYmIChcbiAgICAgICAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT1cImNhcmQgY29uZmlybWF0aW9uLXBhZ2VcIj5cbiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJzdWNjZXNzLWJhbm5lclwiPlxuICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwic3VjY2Vzcy1pY29uXCI+4pyTPC9kaXY+XG4gICAgICAgICAgICAgICAgPGgyPkNvdXJzZSBSZWdpc3RyYXRpb24gQ29uZmlybWVkITwvaDI+XG4gICAgICAgICAgICAgICAgPHAgc3R5bGU9e3sgY29sb3I6IFwiIzY0NzQ4YlwiIH19PlxuICAgICAgICAgICAgICAgICAgUmVmZXJlbmNlIElEOiA8c3Ryb25nPntyZWdpc3RyYXRpb25JZH08L3N0cm9uZz5cbiAgICAgICAgICAgICAgICA8L3A+XG4gICAgICAgICAgICAgIDwvZGl2PlxuXG4gICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwic3R1ZGVudC1kZXRhaWxzLWdyaWRcIj5cbiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImRldGFpbC1pdGVtXCI+XG4gICAgICAgICAgICAgICAgICA8c3Bhbj5TdHVkZW50IE5hbWU8L3NwYW4+XG4gICAgICAgICAgICAgICAgICA8c3Ryb25nPntzdHVkZW50TmFtZX08L3N0cm9uZz5cbiAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImRldGFpbC1pdGVtXCI+XG4gICAgICAgICAgICAgICAgICA8c3Bhbj5Sb2xsIE51bWJlcjwvc3Bhbj5cbiAgICAgICAgICAgICAgICAgIDxzdHJvbmc+e3JvbGxOdW1iZXIudG9VcHBlckNhc2UoKX08L3N0cm9uZz5cbiAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImRldGFpbC1pdGVtXCI+XG4gICAgICAgICAgICAgICAgICA8c3Bhbj5EZXBhcnRtZW50PC9zcGFuPlxuICAgICAgICAgICAgICAgICAgPHN0cm9uZz57ZGVwYXJ0bWVudH08L3N0cm9uZz5cbiAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImRldGFpbC1pdGVtXCI+XG4gICAgICAgICAgICAgICAgICA8c3Bhbj5QcmVmZXJyZWQgU2hpZnQ8L3NwYW4+XG4gICAgICAgICAgICAgICAgICA8c3Ryb25nPntwcmVmZXJyZWRTbG90fTwvc3Ryb25nPlxuICAgICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgICA8L2Rpdj5cblxuICAgICAgICAgICAgICA8aDMgc3R5bGU9e3sgbWFyZ2luQm90dG9tOiBcIjAuNzVyZW1cIiwgZm9udFNpemU6IFwiMS4wNXJlbVwiIH19PlxuICAgICAgICAgICAgICAgIEVucm9sbGVkIENvdXJzZXMgJiBUaW1ldGFibGVcbiAgICAgICAgICAgICAgPC9oMz5cbiAgICAgICAgICAgICAgPHRhYmxlIGNsYXNzTmFtZT1cInJlY2VpcHQtdGFibGVcIj5cbiAgICAgICAgICAgICAgICA8dGhlYWQ+XG4gICAgICAgICAgICAgICAgICA8dHI+XG4gICAgICAgICAgICAgICAgICAgIDx0aD5Db3Vyc2UgQ29kZTwvdGg+XG4gICAgICAgICAgICAgICAgICAgIDx0aD5TdWJqZWN0IE5hbWU8L3RoPlxuICAgICAgICAgICAgICAgICAgICA8dGg+U2NoZWR1bGU8L3RoPlxuICAgICAgICAgICAgICAgICAgICA8dGg+Q3JlZGl0czwvdGg+XG4gICAgICAgICAgICAgICAgICA8L3RyPlxuICAgICAgICAgICAgICAgIDwvdGhlYWQ+XG4gICAgICAgICAgICAgICAgPHRib2R5PlxuICAgICAgICAgICAgICAgICAge3NlbGVjdGVkQ291cnNlcy5tYXAoKGNvdXJzZSkgPT4gKFxuICAgICAgICAgICAgICAgICAgICA8dHIga2V5PXtjb3Vyc2UuY29kZX0+XG4gICAgICAgICAgICAgICAgICAgICAgPHRkPjxzdHJvbmc+e2NvdXJzZS5jb2RlfTwvc3Ryb25nPjwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgPHRkPntjb3Vyc2UubmFtZX08L3RkPlxuICAgICAgICAgICAgICAgICAgICAgIDx0ZD57Y291cnNlLnNjaGVkdWxlfTwvdGQ+XG4gICAgICAgICAgICAgICAgICAgICAgPHRkPntjb3Vyc2UuY3JlZGl0c308L3RkPlxuICAgICAgICAgICAgICAgICAgICA8L3RyPlxuICAgICAgICAgICAgICAgICAgKSl9XG4gICAgICAgICAgICAgICAgICA8dHIgc3R5bGU9e3sgYmFja2dyb3VuZDogXCIjZjhmYWZjXCIsIGZvbnRXZWlnaHQ6IFwiYm9sZFwiIH19PlxuICAgICAgICAgICAgICAgICAgICA8dGQgY29sU3Bhbj1cIjNcIiBzdHlsZT17eyB0ZXh0QWxpZ246IFwicmlnaHRcIiB9fT5Ub3RhbCBSZWdpc3RlcmVkIENyZWRpdHM6PC90ZD5cbiAgICAgICAgICAgICAgICAgICAgPHRkIHN0eWxlPXt7IGNvbG9yOiBcInZhcigtLXByaW1hcnkpXCIgfX0+e3RvdGFsQ3JlZGl0c308L3RkPlxuICAgICAgICAgICAgICAgICAgPC90cj5cbiAgICAgICAgICAgICAgICA8L3Rib2R5PlxuICAgICAgICAgICAgICA8L3RhYmxlPlxuXG4gICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicmVjZWlwdC1mb290ZXJcIj5cbiAgICAgICAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT1cImJ0biBidG4tc2Vjb25kYXJ5XCJcbiAgICAgICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHNldEN1cnJlbnRQYWdlKFwicmVnaXN0ZXJcIil9XG4gICAgICAgICAgICAgICAgPlxuICAgICAgICAgICAgICAgICAg4oaQIEJhY2sgdG8gRWRpdCBDb3Vyc2VzXG4gICAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICAgICAgPGRpdiBzdHlsZT17eyBkaXNwbGF5OiBcImZsZXhcIiwgZ2FwOiBcIjAuNzVyZW1cIiB9fT5cbiAgICAgICAgICAgICAgICAgIDxidXR0b25cbiAgICAgICAgICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT1cImJ0biBidG4tc2Vjb25kYXJ5XCJcbiAgICAgICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gd2luZG93LnByaW50KCl9XG4gICAgICAgICAgICAgICAgICA+XG4gICAgICAgICAgICAgICAgICAgIFByaW50IFNsaXBcbiAgICAgICAgICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICAgICAgICAgICAgPGJ1dHRvblxuICAgICAgICAgICAgICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwiYnRuIGJ0bi1wcmltYXJ5XCJcbiAgICAgICAgICAgICAgICAgICAgb25DbGljaz17aGFuZGxlTmV3UmVnaXN0cmF0aW9ufVxuICAgICAgICAgICAgICAgICAgPlxuICAgICAgICAgICAgICAgICAgICBOZXcgUmVnaXN0cmF0aW9uXG4gICAgICAgICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICA8L3NlY3Rpb24+XG4gICAgICAgICAgKX1cbiAgICAgICAgPC9kaXY+XG4gICAgICApO1xuICAgIH1cblxuICAgIGNvbnN0IHJvb3QgPSBSZWFjdERPTS5jcmVhdGVSb290KGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKFwicm9vdFwiKSk7XG4gICAgcm9vdC5yZW5kZXIoPENvdXJzZUVucm9sbEFwcCAvPik7XG4gICJdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7O0FBQ0ksSUFBQUEsTUFBQSxHQUFxQkMsS0FBSztFQUFsQkMsUUFBUSxHQUFBRixNQUFBLENBQVJFLFFBQVE7QUFFaEIsSUFBTUMsWUFBWSxHQUFHLENBQ25CO0VBQUVDLElBQUksRUFBRSxPQUFPO0VBQUVDLElBQUksRUFBRSw4QkFBOEI7RUFBRUMsT0FBTyxFQUFFLENBQUM7RUFBRUMsUUFBUSxFQUFFO0FBQXNCLENBQUMsRUFDcEc7RUFBRUgsSUFBSSxFQUFFLE9BQU87RUFBRUMsSUFBSSxFQUFFLDZCQUE2QjtFQUFFQyxPQUFPLEVBQUUsQ0FBQztFQUFFQyxRQUFRLEVBQUU7QUFBdUIsQ0FBQyxFQUNwRztFQUFFSCxJQUFJLEVBQUUsT0FBTztFQUFFQyxJQUFJLEVBQUUsMEJBQTBCO0VBQUVDLE9BQU8sRUFBRSxDQUFDO0VBQUVDLFFBQVEsRUFBRTtBQUF1QixDQUFDLEVBQ2pHO0VBQUVILElBQUksRUFBRSxPQUFPO0VBQUVDLElBQUksRUFBRSxtQkFBbUI7RUFBRUMsT0FBTyxFQUFFLENBQUM7RUFBRUMsUUFBUSxFQUFFO0FBQXNCLENBQUMsRUFDekY7RUFBRUgsSUFBSSxFQUFFLE9BQU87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</script></head>
+</head>
 <body>
-  <div id="root"><div class="container"><header class="app-header"><div class="logo-badge">CourseEnroll+</div><h1>Semester Course Registration</h1><p>Select your subjects, verify your schedule, and confirm your credits.</p></header><div class="step-bar"><div class="step-pill active">1. Course Selection</div><div class="step-pill ">2. Registration Confirmation</div></div><main class="main-grid"><section class="card form-section"><h2>Student &amp; Course Details</h2><form novalidate=""><div class="input-group-row"><div class="form-group"><label for="studentName">Full Name *</label><input type="text" id="studentName" placeholder="e.g., Aarav Sharma" value=""><small class="error-msg"></small></div><div class="form-group"><label for="rollNumber">Roll Number *</label><input type="text" id="rollNumber" placeholder="e.g., 24CS101" value=""><small class="error-msg"></small></div></div><div class="input-group-row"><div class="form-group"><label for="department">Department *</label><select id="department"><option value="">-- Select Department --</option><option value="CSE">Computer Science &amp; Engineering</option><option value="ECE">Electronics &amp; Communication</option><option value="IT">Information Technology</option><option value="AIDS">AI &amp; Data Science</option></select><small class="error-msg"></small></div><div class="form-group"><label for="preferredSlot">Preferred Lab/Tutorial Shift *</label><select id="preferredSlot"><option value="">-- Select Shift --</option><option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option><option value="Afternoon (1:30 PM - 4:30 PM)">Afternoon (1:30 PM - 4:30 PM)</option></select><small class="error-msg"></small></div></div><div class="form-group"><label>Select Subjects (Min: 12 Credits, Max: 20 Credits) *</label><div class="course-list"><div class="course-item "><input type="checkbox" readonly=""><div class="course-info"><span class="course-title">CS301: Data Structures &amp; Algorithms</span><span class="course-meta">Schedule: Mon &amp; Wed | 9:00 AM</span></div><span class="credit-badge">4 Credits</span></div><div class="course-item "><input type="checkbox" readonly=""><div class="course-info"><span class="course-title">CS302: Database Management Systems</span><span class="course-meta">Schedule: Tue &amp; Thu | 10:00 AM</span></div><span class="credit-badge">4 Credits</span></div><div class="course-item "><input type="checkbox" readonly=""><div class="course-info"><span class="course-title">CS303: Web Technologies &amp; React</span><span class="course-meta">Schedule: Mon &amp; Fri | 11:00 AM</span></div><span class="credit-badge">3 Credits</span></div><div class="course-item "><input type="checkbox" readonly=""><div class="course-info"><span class="course-title">CS304: Operating Systems</span><span class="course-meta">Schedule: Wed &amp; Fri | 2:00 PM</span></div><span class="credit-badge">4 Credits</span></div><div class="course-item "><input type="checkbox" readonly=""><div class="course-info"><span class="course-title">MA301: Discrete Mathematics</span><span class="course-meta">Schedule: Tue &amp; Thu | 2:00 PM</span></div><span class="credit-badge">3 Credits</span></div><div class="course-item "><input type="checkbox" readonly=""><div class="course-info"><span class="course-title">HS301: Professional Ethics &amp; Communication</span><span class="course-meta">Schedule: Fri | 3:30 PM</span></div><span class="credit-badge">2 Credits</span></div></div><small class="error-msg"></small></div><div class="form-actions"><button type="button" class="btn btn-secondary">Clear Form</button><button type="submit" class="btn btn-primary">Confirm &amp; Go to Next Page →</button></div></form></section><aside class="card summary-section"><h2>Registration Summary</h2><div class="credit-meter-box"><div class="credit-header"><span>Total Credits Selected</span><span class="credit-count">0 / 20</span></div><div class="progress-bar"><div class="progress-fill" style="width: 0%; background-color: rgb(30, 64, 175);"></div></div><p class="credit-hint" style="color: rgb(100, 116, 139);">Select at least 12 more credit(s).</p></div><div class="selected-list-box"><h3>Selected Schedule (0)</h3><ul class="selected-list"><li class="empty-state">No subjects selected yet.</li></ul></div></aside></main></div></div>
+  <div class="container">
+    <header class="app-header">
+      <div class="logo-badge">CourseEnroll+</div>
+      <h1>Semester Course Registration</h1>
+      <p>Select your subjects, verify your schedule, and confirm your credits.</p>
+    </header>
 
-  <script type="text/babel">
-    const { useState } = React;
+    <!-- Step Indicator -->
+    <div class="step-bar">
+      <div class="step-pill active" id="step1Pill">1. Course Selection</div>
+      <div class="step-pill" id="step2Pill">2. Registration Confirmation</div>
+    </div>
 
-    const COURSES_DATA = [
-      { code: "CS301", name: "Data Structures & Algorithms", credits: 4, schedule: "Mon & Wed | 9:00 AM" },
-      { code: "CS302", name: "Database Management Systems", credits: 4, schedule: "Tue & Thu | 10:00 AM" },
-      { code: "CS303", name: "Web Technologies & React", credits: 3, schedule: "Mon & Fri | 11:00 AM" },
-      { code: "CS304", name: "Operating Systems", credits: 4, schedule: "Wed & Fri | 2:00 PM" },
-      { code: "MA301", name: "Discrete Mathematics", credits: 3, schedule: "Tue & Thu | 2:00 PM" },
-      { code: "HS301", name: "Professional Ethics & Communication", credits: 2, schedule: "Fri | 3:30 PM" }
-    ];
-
-    const MIN_CREDITS = 12;
-    const MAX_CREDITS = 20;
-
-    function CourseEnrollApp() {
-      const [currentPage, setCurrentPage] = useState("register");
-      const [studentName, setStudentName] = useState("");
-      const [rollNumber, setRollNumber] = useState("");
-      const [department, setDepartment] = useState("");
-      const [preferredSlot, setPreferredSlot] = useState("");
-      const [selectedCodes, setSelectedCodes] = useState([]);
-      const [errors, setErrors] = useState({});
-      const [registrationId, setRegistrationId] = useState("");
-
-      const selectedCourses = COURSES_DATA.filter((course) =>
-        selectedCodes.includes(course.code)
-      );
-      const totalCredits = selectedCourses.reduce((sum, c) => sum + c.credits, 0);
-
-      const handleCourseToggle = (code) => {
-        setSelectedCodes((prev) =>
-          prev.includes(code) ? prev.filter((item) => item !== code) : [...prev, code]
-        );
-      };
-
-      const handleSubmit = (e) => {
-        e.preventDefault();
-        const newErrors = {};
-
-        if (studentName.trim().length < 3) {
-          newErrors.name = "Please enter a valid full name.";
-        }
-        if (!/^[a-zA-Z0-9]{4,12}$/.test(rollNumber.trim())) {
-          newErrors.roll = "Enter a valid alphanumeric roll number (e.g., 24CS101).";
-        }
-        if (!department) {
-          newErrors.dept = "Please select your department.";
-        }
-        if (!preferredSlot) {
-          newErrors.slot = "Please choose a preferred shift.";
-        }
-        if (totalCredits < MIN_CREDITS || totalCredits > MAX_CREDITS) {
-          newErrors.courses = `Total credits must be between ${MIN_CREDITS} and ${MAX_CREDITS} (currently ${totalCredits}).`;
-        }
-
-        setErrors(newErrors);
-
-        if (Object.keys(newErrors).length === 0) {
-          setRegistrationId("CE-" + Math.floor(100000 + Math.random() * 900000));
-          setCurrentPage("confirmation");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      };
-
-      const handleReset = () => {
-        setStudentName("");
-        setRollNumber("");
-        setDepartment("");
-        setPreferredSlot("");
-        setSelectedCodes([]);
-        setErrors({});
-      };
-
-      const handleNewRegistration = () => {
-        handleReset();
-        setCurrentPage("register");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
-      const percentage = Math.min((totalCredits / MAX_CREDITS) * 100, 100);
-      let progressColor = "#1e40af";
-      let statusMessage = `Select at least ${MIN_CREDITS - totalCredits} more credit(s).`;
-      let statusColor = "#64748b";
-
-      if (totalCredits > MAX_CREDITS) {
-        progressColor = "#dc2626";
-        statusMessage = `Maximum limit exceeded by ${totalCredits - MAX_CREDITS} credit(s).`;
-        statusColor = "#dc2626";
-      } else if (totalCredits >= MIN_CREDITS) {
-        progressColor = "#16a34a";
-        statusMessage = "Credit requirement satisfied!";
-        statusColor = "#16a34a";
-      }
-
-      return (
-        <div className="container">
-          <header className="app-header">
-            <div className="logo-badge">CourseEnroll+</div>
-            <h1>Semester Course Registration</h1>
-            <p>Select your subjects, verify your schedule, and confirm your credits.</p>
-          </header>
-
-          <div className="step-bar">
-            <div className={`step-pill ${currentPage === "register" ? "active" : "completed"}`}>
-              1. Course Selection
+    <!-- PAGE 1: REGISTRATION FORM -->
+    <main class="main-grid" id="page1">
+      <section class="card form-section">
+        <h2>Student & Course Details</h2>
+        <form id="enrollForm" novalidate>
+          <div class="input-group-row">
+            <div class="form-group">
+              <label for="studentName">Full Name *</label>
+              <input type="text" id="studentName" placeholder="e.g., Aarav Sharma" />
+              <small class="error-msg" id="nameError"></small>
             </div>
-            <div className={`step-pill ${currentPage === "confirmation" ? "active" : ""}`}>
-              2. Registration Confirmation
+            <div class="form-group">
+              <label for="rollNumber">Roll Number *</label>
+              <input type="text" id="rollNumber" placeholder="e.g., 24CS101" />
+              <small class="error-msg" id="rollError"></small>
             </div>
           </div>
 
-          {currentPage === "register" && (
-            <main className="main-grid">
-              <section className="card form-section">
-                <h2>Student & Course Details</h2>
-                <form onSubmit={handleSubmit} noValidate>
-                  <div className="input-group-row">
-                    <div className="form-group">
-                      <label htmlFor="studentName">Full Name *</label>
-                      <input
-                        type="text"
-                        id="studentName"
-                        placeholder="e.g., Aarav Sharma"
-                        value={studentName}
-                        onChange={(e) => setStudentName(e.target.value)}
-                      />
-                      <small className="error-msg">{errors.name || ""}</small>
-                    </div>
+          <div class="input-group-row">
+            <div class="form-group">
+              <label for="department">Department *</label>
+              <select id="department">
+                <option value="">-- Select Department --</option>
+                <option value="CSE">Computer Science & Engineering</option>
+                <option value="ECE">Electronics & Communication</option>
+                <option value="IT">Information Technology</option>
+                <option value="AIDS">AI & Data Science</option>
+              </select>
+              <small class="error-msg" id="deptError"></small>
+            </div>
+            <div class="form-group">
+              <label for="preferredSlot">Preferred Lab/Tutorial Shift *</label>
+              <select id="preferredSlot">
+                <option value="">-- Select Shift --</option>
+                <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option>
+                <option value="Afternoon (1:30 PM - 4:30 PM)">Afternoon (1:30 PM - 4:30 PM)</option>
+              </select>
+              <small class="error-msg" id="slotError"></small>
+            </div>
+          </div>
 
-                    <div className="form-group">
-                      <label htmlFor="rollNumber">Roll Number *</label>
-                      <input
-                        type="text"
-                        id="rollNumber"
-                        placeholder="e.g., 24CS101"
-                        value={rollNumber}
-                        onChange={(e) => setRollNumber(e.target.value)}
-                      />
-                      <small className="error-msg">{errors.roll || ""}</small>
-                    </div>
-                  </div>
-
-                  <div className="input-group-row">
-                    <div className="form-group">
-                      <label htmlFor="department">Department *</label>
-                      <select
-                        id="department"
-                        value={department}
-                        onChange={(e) => setDepartment(e.target.value)}
-                      >
-                        <option value="">-- Select Department --</option>
-                        <option value="CSE">Computer Science & Engineering</option>
-                        <option value="ECE">Electronics & Communication</option>
-                        <option value="IT">Information Technology</option>
-                        <option value="AIDS">AI & Data Science</option>
-                      </select>
-                      <small className="error-msg">{errors.dept || ""}</small>
-                    </div>
-
-                    <div className="form-group">
-                      <label htmlFor="preferredSlot">Preferred Lab/Tutorial Shift *</label>
-                      <select
-                        id="preferredSlot"
-                        value={preferredSlot}
-                        onChange={(e) => setPreferredSlot(e.target.value)}
-                      >
-                        <option value="">-- Select Shift --</option>
-                        <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option>
-                        <option value="Afternoon (1:30 PM - 4:30 PM)">Afternoon (1:30 PM - 4:30 PM)</option>
-                      </select>
-                      <small className="error-msg">{errors.slot || ""}</small>
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label>Select Subjects (Min: {MIN_CREDITS} Credits, Max: {MAX_CREDITS} Credits) *</label>
-                    <div className="course-list">
-                      {COURSES_DATA.map((course) => {
-                        const isChecked = selectedCodes.includes(course.code);
-                        return (
-                          <div
-                            key={course.code}
-                            onClick={() => handleCourseToggle(course.code)}
-                            className={`course-item ${isChecked ? "selected" : ""}`}
-                          >
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              readOnly
-                            />
-                            <div className="course-info">
-                              <span className="course-title">
-                                {course.code}: {course.name}
-                              </span>
-                              <span className="course-meta">Schedule: {course.schedule}</span>
-                            </div>
-                            <span className="credit-badge">{course.credits} Credits</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <small className="error-msg">{errors.courses || ""}</small>
-                  </div>
-
-                  <div className="form-actions">
-                    <button type="button" className="btn btn-secondary" onClick={handleReset}>
-                      Clear Form
-                    </button>
-                    <button type="submit" className="btn btn-primary">
-                      Confirm & Go to Next Page →
-                    </button>
-                  </div>
-                </form>
-              </section>
-
-              <aside className="card summary-section">
-                <h2>Registration Summary</h2>
-                <div className="credit-meter-box">
-                  <div className="credit-header">
-                    <span>Total Credits Selected</span>
-                    <span className="credit-count">
-                      {totalCredits} / {MAX_CREDITS}
-                    </span>
-                  </div>
-                  <div className="progress-bar">
-                    <div
-                      className="progress-fill"
-                      style={{ width: `${percentage}%`, backgroundColor: progressColor }}
-                    ></div>
-                  </div>
-                  <p className="credit-hint" style={{ color: statusColor }}>
-                    {statusMessage}
-                  </p>
+          <div class="form-group">
+            <label>Select Subjects (Min: 12 Credits, Max: 20 Credits) *</label>
+            <div class="course-list" id="courseList">
+              
+              <div class="course-item" onclick="toggleCourse(this)">
+                <input type="checkbox" class="course-checkbox" value="CS301" data-name="Data Structures & Algorithms" data-credits="4" data-schedule="Mon & Wed | 9:00 AM" />
+                <div class="course-info">
+                  <span class="course-title">CS301: Data Structures & Algorithms</span>
+                  <span class="course-meta">Schedule: Mon & Wed | 9:00 AM</span>
                 </div>
-
-                <div className="selected-list-box">
-                  <h3>Selected Schedule ({selectedCourses.length})</h3>
-                  <ul className="selected-list">
-                    {selectedCourses.length === 0 ? (
-                      <li className="empty-state">No subjects selected yet.</li>
-                    ) : (
-                      selectedCourses.map((course) => (
-                        <li key={course.code}>
-                          <strong>{course.code}</strong>: {course.name} ({course.credits} Cr)
-                          <br />
-                          <small>{course.schedule}</small>
-                        </li>
-                      ))
-                    )}
-                  </ul>
-                </div>
-              </aside>
-            </main>
-          )}
-
-          {currentPage === "confirmation" && (
-            <section className="card confirmation-page">
-              <div className="success-banner">
-                <div className="success-icon">✓</div>
-                <h2>Course Registration Confirmed!</h2>
-                <p style={{ color: "#64748b" }}>
-                  Reference ID: <strong>{registrationId}</strong>
-                </p>
+                <span class="credit-badge">4 Credits</span>
               </div>
 
-              <div className="student-details-grid">
-                <div className="detail-item">
-                  <span>Student Name</span>
-                  <strong>{studentName}</strong>
+              <div class="course-item" onclick="toggleCourse(this)">
+                <input type="checkbox" class="course-checkbox" value="CS302" data-name="Database Management Systems" data-credits="4" data-schedule="Tue & Thu | 10:00 AM" />
+                <div class="course-info">
+                  <span class="course-title">CS302: Database Management Systems</span>
+                  <span class="course-meta">Schedule: Tue & Thu | 10:00 AM</span>
                 </div>
-                <div className="detail-item">
-                  <span>Roll Number</span>
-                  <strong>{rollNumber.toUpperCase()}</strong>
-                </div>
-                <div className="detail-item">
-                  <span>Department</span>
-                  <strong>{department}</strong>
-                </div>
-                <div className="detail-item">
-                  <span>Preferred Shift</span>
-                  <strong>{preferredSlot}</strong>
-                </div>
+                <span class="credit-badge">4 Credits</span>
               </div>
 
-              <h3 style={{ marginBottom: "0.75rem", fontSize: "1.05rem" }}>
-                Enrolled Courses & Timetable
-              </h3>
-              <table className="receipt-table">
-                <thead>
-                  <tr>
-                    <th>Course Code</th>
-                    <th>Subject Name</th>
-                    <th>Schedule</th>
-                    <th>Credits</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {selectedCourses.map((course) => (
-                    <tr key={course.code}>
-                      <td><strong>{course.code}</strong></td>
-                      <td>{course.name}</td>
-                      <td>{course.schedule}</td>
-                      <td>{course.credits}</td>
-                    </tr>
-                  ))}
-                  <tr style={{ background: "#f8fafc", fontWeight: "bold" }}>
-                    <td colSpan="3" style={{ textAlign: "right" }}>Total Registered Credits:</td>
-                    <td style={{ color: "var(--primary)" }}>{totalCredits}</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div className="receipt-footer">
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setCurrentPage("register")}
-                >
-                  ← Back to Edit Courses
-                </button>
-                <div style={{ display: "flex", gap: "0.75rem" }}>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => window.print()}
-                  >
-                    Print Slip
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={handleNewRegistration}
-                  >
-                    New Registration
-                  </button>
+              <div class="course-item" onclick="toggleCourse(this)">
+                <input type="checkbox" class="course-checkbox" value="CS303" data-name="Web Technologies & React" data-credits="3" data-schedule="Mon & Fri | 11:00 AM" />
+                <div class="course-info">
+                  <span class="course-title">CS303: Web Technologies & React</span>
+                  <span class="course-meta">Schedule: Mon & Fri | 11:00 AM</span>
                 </div>
+                <span class="credit-badge">3 Credits</span>
               </div>
-            </section>
-          )}
+
+              <div class="course-item" onclick="toggleCourse(this)">
+                <input type="checkbox" class="course-checkbox" value="CS304" data-name="Operating Systems" data-credits="4" data-schedule="Wed & Fri | 2:00 PM" />
+                <div class="course-info">
+                  <span class="course-title">CS304: Operating Systems</span>
+                  <span class="course-meta">Schedule: Wed & Fri | 2:00 PM</span>
+                </div>
+                <span class="credit-badge">4 Credits</span>
+              </div>
+
+              <div class="course-item" onclick="toggleCourse(this)">
+                <input type="checkbox" class="course-checkbox" value="MA301" data-name="Discrete Mathematics" data-credits="3" data-schedule="Tue & Thu | 2:00 PM" />
+                <div class="course-info">
+                  <span class="course-title">MA301: Discrete Mathematics</span>
+                  <span class="course-meta">Schedule: Tue & Thu | 2:00 PM</span>
+                </div>
+                <span class="credit-badge">3 Credits</span>
+              </div>
+
+              <div class="course-item" onclick="toggleCourse(this)">
+                <input type="checkbox" class="course-checkbox" value="HS301" data-name="Professional Ethics & Communication" data-credits="2" data-schedule="Fri | 3:30 PM" />
+                <div class="course-info">
+                  <span class="course-title">HS301: Professional Ethics & Communication</span>
+                  <span class="course-meta">Schedule: Fri | 3:30 PM</span>
+                </div>
+                <span class="credit-badge">2 Credits</span>
+              </div>
+
+            </div>
+            <small class="error-msg" id="courseError"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+            <button type="submit" class="btn btn-primary">Confirm & Go to Next Page →</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Live Credit & Schedule Summary -->
+      <aside class="card summary-section">
+        <h2>Registration Summary</h2>
+        <div class="credit-meter-box">
+          <div class="credit-header">
+            <span>Total Credits Selected</span>
+            <span id="totalCreditsDisplay" class="credit-count">0 / 20</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="creditProgress"></div>
+          </div>
+          <p class="credit-hint" id="creditStatusText">Select at least 12 more credit(s).</p>
         </div>
-      );
+
+        <div class="selected-list-box">
+          <h3 id="selectedHeading">Selected Schedule (0)</h3>
+          <ul id="selectedCoursesList" class="selected-list">
+            <li class="empty-state">No subjects selected yet.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- PAGE 2: CONFIRMATION & RECEIPT PAGE -->
+    <section class="card confirmation-page hidden" id="page2">
+      <div class="success-banner">
+        <div class="success-icon">✓</div>
+        <h2>Course Registration Confirmed!</h2>
+        <p style="color: #64748b;">Reference ID: <strong id="refIdDisplay"></strong></p>
+      </div>
+
+      <div class="student-details-grid">
+        <div class="detail-item">
+          <span>Student Name</span>
+          <strong id="dispName"></strong>
+        </div>
+        <div class="detail-item">
+          <span>Roll Number</span>
+          <strong id="dispRoll"></strong>
+        </div>
+        <div class="detail-item">
+          <span>Department</span>
+          <strong id="dispDept"></strong>
+        </div>
+        <div class="detail-item">
+          <span>Preferred Shift</span>
+          <strong id="dispSlot"></strong>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 0.75rem; font-size: 1.05rem;">Enrolled Courses & Timetable</h3>
+      <table class="receipt-table">
+        <thead>
+          <tr>
+            <th>Course Code</th>
+            <th>Subject Name</th>
+            <th>Schedule</th>
+            <th>Credits</th>
+          </tr>
+        </thead>
+        <tbody id="receiptTableBody"></tbody>
+      </table>
+
+      <div class="receipt-footer">
+        <button type="button" class="btn btn-secondary" onclick="goToPage(1)">← Back to Edit Courses</button>
+        <div style="display: flex; gap: 0.75rem;">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">Print Slip</button>
+          <button type="button" class="btn btn-primary" onclick="startNewRegistration()">New Registration</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const MIN_CREDITS = 12;
+    const MAX_CREDITS = 20;
+
+    // Toggle checkbox when clicking anywhere on the course card
+    function toggleCourse(cardElement) {
+      const checkbox = cardElement.querySelector('.course-checkbox');
+      // Prevent double-toggling if the user clicked directly on the checkbox
+      if (event.target !== checkbox) {
+        checkbox.checked = !checkbox.checked;
+      }
+      cardElement.classList.toggle('selected', checkbox.checked);
+      updateSummary();
     }
 
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<CourseEnrollApp />);
-  </script>
+    // Live calculation & summary update
+    function updateSummary() {
+      const checkboxes = document.querySelectorAll('.course-checkbox');
+      let totalCredits = 0;
+      const selected = [];
 
-</body></html>
+      checkboxes.forEach((box) => {
+        if (box.checked) {
+          const credits = parseInt(box.dataset.credits, 10);
+          totalCredits += credits;
+          selected.push({
+            code: box.value,
+            name: box.dataset.name,
+            credits: credits,
+            schedule: box.dataset.schedule
+          });
+        }
+      });
+
+      // Update credits & progress bar
+      document.getElementById('totalCreditsDisplay').textContent = `${totalCredits} / ${MAX_CREDITS}`;
+      const percentage = Math.min((totalCredits / MAX_CREDITS) * 100, 100);
+      const progressFill = document.getElementById('creditProgress');
+      const statusText = document.getElementById('creditStatusText');
+
+      progressFill.style.width = `${percentage}%`;
+
+      if (totalCredits > MAX_CREDITS) {
+        progressFill.style.backgroundColor = '#dc2626';
+        statusText.textContent = `Maximum limit exceeded by ${totalCredits - MAX_CREDITS} credit(s).`;
+        statusText.style.color = '#dc2626';
+      } else if (totalCredits >= MIN_CREDITS) {
+        progressFill.style.backgroundColor = '#16a34a';
+        statusText.textContent = 'Credit requirement satisfied!';
+        statusText.style.color = '#16a34a';
+      } else {
+        progressFill.style.backgroundColor = '#1e40af';
+        statusText.textContent = `Select at least ${MIN_CREDITS - totalCredits} more credit(s).`;
+        statusText.style.color = '#64748b';
+      }
+
+      // Update right-side schedule list
+      document.getElementById('selectedHeading').textContent = `Selected Schedule (${selected.length})`;
+      const listEl = document.getElementById('selectedCoursesList');
+      listEl.innerHTML = '';
+
+      if (selected.length === 0) {
+        listEl.innerHTML = '<li class="empty-state">No subjects selected yet.</li>';
+      } else {
+        selected.forEach((course) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${course.code}</strong>: ${course.name} (${course.credits} Cr)<br><small>${course.schedule}</small>`;
+          listEl.appendChild(li);
+        });
+      }
+
+      return { totalCredits, selected };
+    }
+
+    // Switch between Page 1 and Page 2
+    function goToPage(pageNumber) {
+      const page1 = document.getElementById('page1');
+      const page2 = document.getElementById('page2');
+      const step1Pill = document.getElementById('step1Pill');
+      const step2Pill = document.getElementById('step2Pill');
+
+      if (pageNumber === 1) {
+        page1.classList.remove('hidden');
+        page2.classList.add('hidden');
+        step1Pill.className = 'step-pill active';
+        step2Pill.className = 'step-pill';
+      } else {
+        page1.classList.add('hidden');
+        page2.classList.remove('hidden');
+        step1Pill.className = 'step-pill completed';
+        step2Pill.className = 'step-pill active';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Form submission & validation
+    document.getElementById('enrollForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.querySelectorAll('.error-msg').forEach((el) => (el.textContent = ''));
+
+      const name = document.getElementById('studentName').value.trim();
+      const roll = document.getElementById('rollNumber').value.trim();
+      const dept = document.getElementById('department').value;
+      const slot = document.getElementById('preferredSlot').value;
+      const { totalCredits, selected } = updateSummary();
+
+      let isValid = true;
+
+      if (name.length < 3) {
+        document.getElementById('nameError').textContent = 'Please enter a valid full name.';
+        isValid = false;
+      }
+      if (!/^[a-zA-Z0-9]{4,12}$/.test(roll)) {
+        document.getElementById('rollError').textContent = 'Enter a valid alphanumeric roll number (e.g., 24CS101).';
+        isValid = false;
+      }
+      if (!dept) {
+        document.getElementById('deptError').textContent = 'Please select your department.';
+        isValid = false;
+      }
+      if (!slot) {
+        document.getElementById('slotError').textContent = 'Please choose a preferred shift.';
+        isValid = false;
+      }
+      if (totalCredits < MIN_CREDITS || totalCredits > MAX_CREDITS) {
+        document.getElementById('courseError').textContent = `Total credits must be between ${MIN_CREDITS} and ${MAX_CREDITS} (currently ${totalCredits}).`;
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      // Populate Page 2 Confirmation Receipt
+      document.getElementById('refIdDisplay').textContent = 'CE-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('dispName').textContent = name;
+      document.getElementById('dispRoll').textContent = roll.toUpperCase();
+      document.getElementById('dispDept').textContent = dept;
+      document.getElementById('dispSlot').textContent = slot;
+
+      const tbody = document.getElementById('receiptTableBody');
+      tbody.innerHTML = selected
+        .map(
+          (c) => `
+          <tr>
+            <td><strong>${c.code}</strong></td>
+            <td>${c.name}</td>
+            <td>${c.schedule}</td>
+            <td>${c.credits}</td>
+          </tr>`
+        )
+        .join('') +
+        `<tr style="background: #f8fafc; font-weight: bold;">
+          <td colspan="3" style="text-align: right;">Total Registered Credits:</td>
+          <td style="color: var(--primary);">${totalCredits}</td>
+        </tr>`;
+
+      goToPage(2);
+    });
+
+    function resetForm() {
+      document.getElementById('enrollForm').reset();
+      document.querySelectorAll('.course-item').forEach((card) => card.classList.remove('selected'));
+      document.querySelectorAll('.error-msg').forEach((el) => (el.textContent = ''));
+      updateSummary();
+    }
+
+    function startNewRegistration() {
+      resetForm();
+      goToPage(1);
+    }
+  </script>
+</body>
+</html>
